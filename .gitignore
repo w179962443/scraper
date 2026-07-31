@@ -1,0 +1,7 @@
+node_modules/
+.npm-cache/
+.wxt/
+.output/
+coverage/
+*.zip
+.DS_Store
