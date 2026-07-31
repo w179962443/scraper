@@ -99,7 +99,10 @@ async function extractAndDownload(tabId: number): Promise<void> {
   const mediaDir = filename.replace(/\.[^./]+$/, '_files');
 
   const mediaCount = dataset.records.reduce(
-    (count, record) => count + (Array.isArray(record.media) ? record.media.length : 0),
+    (count, record) =>
+      count +
+      (Array.isArray(record.media) ? record.media.length : 0) +
+      (Array.isArray(record.questionMedia) ? record.questionMedia.length : 0),
     0,
   );
   if (mediaCount > 0) {

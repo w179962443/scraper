@@ -129,32 +129,50 @@ async function downloadOne(
     });
 }
 
+// 会被下载的 MediaReference[] 字段：`media` 是每条回答自己的正文图片/视频；
+// `questionMedia` 是问题描述里的图片/视频——同一个问题的多条回答记录会重复
+// 携带同一份 questionMedia，下面按 URL 去重，避免重复下载同一个文件。
+const MEDIA_FIELDS = ['media', 'questionMedia'] as const;
+type MediaField = (typeof MEDIA_FIELDS)[number];
+
+interface MediaTask {
+    field: MediaField;
+    recordIndex: number;
+    itemIndex: number;
+    ref: MediaReference;
+}
+
 /**
  * 把每条记录里的 MediaReference[] 替换为下载后的 MediaItem[]。
  * 就地修改传入的 records；同时返回一个总数/成功数的汇总，方便展示提示。
+ *
+ * 同一个 URL 只会真正下载一次：`total`/`succeeded` 统计的是去重后的下载
+ * 次数，而不是所有记录里出现的引用次数。
  */
 export async function downloadRecordMedia(
     records: DataRecord[],
     mediaDir: string,
 ): Promise<{ total: number; succeeded: number }> {
-    const slots: Array<Array<MediaItem | undefined>> = records.map((record) =>
-        Array.isArray(record.media) ? new Array(record.media.length) : [],
-    );
+    const slots: Record<MediaField, Array<Array<MediaItem | undefined>>> = {
+        media: records.map((record) =>
+            Array.isArray(record.media) ? new Array(record.media.length) : [],
+        ),
+        questionMedia: records.map((record) =>
+            Array.isArray(record.questionMedia) ? new Array(record.questionMedia.length) : [],
+        ),
+    };
 
-    interface Task {
-        recordIndex: number;
-        itemIndex: number;
-        ref: MediaReference;
-    }
-
-    const tasks: Task[] = [];
+    const tasks: MediaTask[] = [];
     records.forEach((record, recordIndex) => {
-        if (!Array.isArray(record.media)) return;
-        record.media.forEach((value, itemIndex) => {
-            if (isMediaReference(value)) {
-                tasks.push({ recordIndex, itemIndex, ref: value });
-            }
-        });
+        for (const field of MEDIA_FIELDS) {
+            const value = record[field];
+            if (!Array.isArray(value)) continue;
+            value.forEach((item, itemIndex) => {
+                if (isMediaReference(item)) {
+                    tasks.push({ field, recordIndex, itemIndex, ref: item });
+                }
+            });
+        }
     });
 
     if (tasks.length === 0) return { total: 0, succeeded: 0 };
@@ -163,40 +181,66 @@ export async function downloadRecordMedia(
         const idValue =
             (typeof record.answerId === 'string' && record.answerId) ||
             (typeof record.questionId === 'string' && record.questionId) ||
+            (typeof record.articleId === 'string' && record.articleId) ||
             String(index + 1);
         return safePart(idValue) || `record-${index + 1}`;
     });
+    const questionPrefixes = records.map((record) => {
+        const idValue = typeof record.questionId === 'string' ? record.questionId : '';
+        return safePart(idValue) || 'question';
+    });
 
-    await runWithConcurrency(tasks, CONCURRENCY, async (task) => {
-        const prefix = recordPrefixes[task.recordIndex];
+    // 同一个 URL 只保留第一次出现的任务用于实际下载和命名，其余任务共享结果。
+    const firstTaskByUrl = new Map<string, MediaTask>();
+    for (const task of tasks) {
+        if (!firstTaskByUrl.has(task.ref.url)) {
+            firstTaskByUrl.set(task.ref.url, task);
+        }
+    }
+
+    const outcomeByUrl = new Map<string, { filename: string; ok: boolean; error: string | undefined }>();
+
+    await runWithConcurrency(Array.from(firstTaskByUrl.values()), CONCURRENCY, async (task) => {
+        const prefix =
+            task.field === 'questionMedia'
+                ? `${questionPrefixes[task.recordIndex]}-question`
+                : recordPrefixes[task.recordIndex];
         const ext = extensionFromUrl(task.ref.url, task.ref.type === 'video' ? 'mp4' : 'jpg');
         const serial = String(task.itemIndex + 1).padStart(2, '0');
         const filename = `${mediaDir}/${prefix}-${task.ref.type}-${serial}.${ext}`;
 
         const outcome = await downloadOne(task.ref.url, filename);
+        outcomeByUrl.set(task.ref.url, { filename, ok: outcome.ok, error: outcome.error });
+    });
 
-        // tasks 只会用 records.forEach 里出现过的 recordIndex/itemIndex 构造，
-        // 因此这里的槽位必定存在；noUncheckedIndexedAccess 仍需要显式判断一下。
-        const slot = slots[task.recordIndex];
+    for (const task of tasks) {
+        const outcome = outcomeByUrl.get(task.ref.url);
+        if (!outcome) continue;
+
+        // tasks 只会用 records.forEach 里出现过的 field/recordIndex/itemIndex
+        // 构造，因此这里的槽位必定存在；noUncheckedIndexedAccess 仍需要显式判断。
+        const slot = slots[task.field][task.recordIndex];
         if (slot) {
             slot[task.itemIndex] = {
                 type: task.ref.type,
                 url: task.ref.url,
-                localFile: outcome.ok ? filename : null,
+                localFile: outcome.ok ? outcome.filename : null,
                 status: outcome.ok ? 'downloaded' : 'failed',
                 error: outcome.ok ? null : outcome.error ?? '下载失败。',
             };
         }
-    });
+    }
 
     records.forEach((record, index) => {
-        const items = slots[index];
-        if (items && items.length > 0) {
-            record.media = items as MediaItem[];
+        for (const field of MEDIA_FIELDS) {
+            const items = slots[field][index];
+            if (items && items.length > 0) {
+                record[field] = items as MediaItem[];
+            }
         }
     });
 
-    const flatItems = slots.flat().filter((item): item is MediaItem => item != null);
-    const succeeded = flatItems.filter((item) => item.status === 'downloaded').length;
-    return { total: flatItems.length, succeeded };
+    const outcomes = Array.from(outcomeByUrl.values());
+    const succeeded = outcomes.filter((item) => item.ok).length;
+    return { total: outcomes.length, succeeded };
 }

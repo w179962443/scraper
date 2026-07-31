@@ -1,0 +1,602 @@
+- generic [active] [ref=f7e1]:
+  - link "欢迎进入 你有什么不为人知的信息差? - 知乎,盲人用户使用操作智能引导，请按快捷键Ctrl+Alt+R；阅读详细操作说明请按快捷键Ctrl+Alt+问号键。":
+    - /url: javascript:void(0)
+  - generic [ref=f7e4]:
+    - banner [ref=f7e6]:
+      - generic [ref=f7e7]:
+        - link "知乎" [ref=f7e8] [cursor=pointer]:
+          - /url: https://www.zhihu.com
+        - generic [ref=f7e13]:
+          - generic [ref=f7e14]:
+            - navigation [ref=f7e15]:
+              - link [ref=f7e16] [cursor=pointer]:
+                - /url: https://www.zhihu.com/follow
+              - link [ref=f7e18] [cursor=pointer]:
+                - /url: https://www.zhihu.com/
+              - link [ref=f7e20] [cursor=pointer]:
+                - /url: https://www.zhihu.com/hot
+              - link [ref=f7e22] [cursor=pointer]:
+                - /url: https://www.zhihu.com/column-square
+              - link [ref=f7e24] [cursor=pointer]:
+                - /url: https://www.zhihu.com/ring-feeds
+              - link "AI Works Beta" [ref=f7e27] [cursor=pointer]:
+                - /url: https://www.zhihu.com/project-square
+                - generic [ref=f7e28]:
+                  - text: AI Works
+                  - generic: Beta
+              - link [ref=f7e30] [cursor=pointer]:
+                - /url: https://www.zhihu.com/fiore/h5/vip-web
+            - search [ref=f7e33]:
+              - generic [ref=f7e37]:
+                - combobox "搜索" [ref=f7e38]
+                - button "搜索" [ref=f7e39] [cursor=pointer]
+              - link "直答" [ref=f7e43] [cursor=pointer]:
+                - /url: https://zhida.zhihu.com/
+              - button "创作" [ref=f7e49] [cursor=pointer]
+            - generic [ref=f7e52]:
+              - button "通知" [ref=f7e54] [cursor=pointer]:
+                - generic [ref=f7e60]: 消息
+              - button "66条私信" [ref=f7e63] [cursor=pointer]:
+                - generic [ref=f7e64]: "66"
+                - generic [ref=f7e68]: 私信
+              - link "创作中心" [ref=f7e70] [cursor=pointer]:
+                - /url: https://www.zhihu.com/creator
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: 你有什么不为人知的信息差?
+                        - generic:
+                          - generic:
+                            - generic:
+                              - button
+        - button [ref=f7e78] [cursor=pointer]:
+          - img "点击打开逆袭的字数的主页" [ref=f7e79]
+    - main [ref=f7e83]:
+      - generic [ref=f7e84]:
+        - generic [ref=f7e85]:
+          - generic [ref=f7e87]:
+            - article [ref=f7e88]:
+              - generic [ref=f7e89]:
+                - heading "你有什么不为人知的信息差?" [level=1] [ref=f7e90]
+                - generic [ref=f7e91]:
+                  - generic [ref=f7e93]:
+                    - link [ref=f7e96] [cursor=pointer]:
+                      - /url: //www.zhihu.com/people/96-8-13-91-20
+                      - img "金字塔黑暗之谜" [ref=f7e97]
+                    - link "金字塔黑暗之谜" [ref=f7e102] [cursor=pointer]:
+                      - /url: //www.zhihu.com/people/96-8-13-91-20
+                  - button [ref=f7e104] [cursor=pointer]
+                - generic [ref=f7e108]: 6586 人赞同了该文章
+              - generic [ref=f7e117]:
+                - paragraph [ref=f7e118]: 1，学厨师的：想活得久尽量在家吃饭。
+                - paragraph [ref=f7e119]: 2，学法律的：监狱条件和大学宿舍四人寝的条件是一样的 ，而且大城市的监狱条件更好，建议以后想吃牢饭的去大城市。
+                - paragraph [ref=f7e120]: 3，学西医的：吃辣椒不会长痘，喝牛奶才会冒痘。
+                - paragraph [ref=f7e121]: 4，学学中医的：女孩子多吃肉，尽量别献血。
+                - paragraph [ref=f7e122]: 5，学空乘的：飞机上的热水不是开水，水箱多久清洗一次全看公司良心。
+                - paragraph [ref=f7e123]: 6，学理发的：烫头选最便宜的就行，贵的便宜的，效果都差不多，只是对你的态度不一样。
+                - paragraph [ref=f7e124]: 7，学心理的：心理咨询师也有自己的心理咨询师。
+                - paragraph [ref=f7e125]:
+                  - text: 8，学
+                  - link "食品工程" [ref=f7e127] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E9%A3%9F%E5%93%81%E5%B7%A5%E7%A8%8B&zhida_source=entity
+                  - text: 的：保质期的意思是最佳食用期，如果过了保质期，只要没坏都能吃
+                - paragraph [ref=f7e130]: 9，学珠宝的：钻石才是最大的营销骗局，也是最大的成功案例。钻石只是一种普通的矿物，可以人造，而黄金才是有限的资源
+                - paragraph [ref=f7e131]:
+                  - text: 10，学
+                  - link "社会学" [ref=f7e133] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E7%A4%BE%E4%BC%9A%E5%AD%A6&zhida_source=entity
+                  - text: 的：这个世界上反社会人格挺多的，出门在外要保护好自己。
+                - paragraph [ref=f7e136]: 11，学英语的：建议大家用翻译器，比用我还快。
+                - paragraph [ref=f7e137]: 12，学兽医的：有部分宠物医院做绝育不便宜但确实很快，为了不让主人心里不平衡，会在手术室摸会鱼，延长一下手术时间。
+                - paragraph [ref=f7e138]: 13，学电商的：某音的商品大部分比其他平台贵。
+                - paragraph [ref=f7e139]: 14，学表演的：所有相亲节目都是有剧本的，男女嘉宾录制一期薪酬不同，带父母去价格更高，还可以自己选择录几期。
+                - paragraph [ref=f7e140]:
+                  - text: 15，学
+                  - link "生物工程" [ref=f7e142] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E7%94%9F%E7%89%A9%E5%B7%A5%E7%A8%8B&zhida_source=entity
+                  - text: 的：其实味精比鸡精更健康，味精是粮食提取的天然调味品，反而鸡精是符合调味品。
+                - paragraph [ref=f7e145]:
+                  - text: 16，学
+                  - link "信息安全" [ref=f7e147] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8&zhida_source=entity
+                  - text: 的：每个人的信息，只要放在网上都可以随意被观看，只不过大部分人没权限看。
+                - paragraph [ref=f7e150]:
+                  - text: 17，学银行金融的：存定期不要只看保本保息，问问有没有
+                  - link "存款保险" [ref=f7e152] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E5%AD%98%E6%AC%BE%E4%BF%9D%E9%99%A9&zhida_source=entity
+                  - text: 再存。
+                - paragraph [ref=f7e155]:
+                  - text: 18，学机械的：游乐场的设施，我自己都不敢去坐，
+                  - link "304材料" [ref=f7e157] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=304%E6%9D%90%E6%96%99&zhida_source=entity
+                  - text: 能换成
+                  - link "201" [ref=f7e161] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=201&zhida_source=entity
+                - paragraph [ref=f7e164]: 19，学废品回收的：捡瓶子记得踩扁，不然会占地方。
+                - paragraph [ref=f7e165]:
+                  - text: 20，学
+                  - link "酒店管理" [ref=f7e167] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E9%85%92%E5%BA%97%E7%AE%A1%E7%90%86&zhida_source=entity
+                  - text: 的：千万不要用酒店的玻璃杯 ，毛巾浴巾最好也别用，都会顺手擦了马桶。
+                - paragraph [ref=f7e170]: 21，学奶茶的：点奶茶能去冰就去冰，不然给你整大半杯的冰块。
+                - paragraph [ref=f7e171]: 22，学摄影的：拍婚纱照别找婚纱影楼，找工作室定制化拍摄好点。
+                - paragraph [ref=f7e172]:
+                  - text: 23，学
+                  - link "室内设计" [ref=f7e174] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E5%AE%A4%E5%86%85%E8%AE%BE%E8%AE%A1&zhida_source=entity
+                  - text: 的：单独给设计师发一个几百一千的红包，这个设计师最少能给你省大几千块甚至上万块钱。
+                - paragraph [ref=f7e177]: 24，学开高铁的：和谐号买不到票可以去车上站着，到站后再补票，但是复兴号不可以。
+                - paragraph [ref=f7e178]: 25，学接生的：出生的时候一定要哭，要不容易挨大嘴巴子。
+                - paragraph [ref=f7e179]: 26，银行，告诉你，亲属去世，卡里的遗产知道密码就直接取，不要告诉银行当事人去世。
+                - paragraph [ref=f7e180]: 27，猪肉老板，告诉你，买猪肉，要少说点，还要早上去买。
+                - paragraph [ref=f7e181]: 28，体彩店，告诉你，月月都有人中奖，可惜4。酒场老手，告诉你，别人夸你很会吃鱼其实是说你很会挑刺。
+                - paragraph [ref=f7e182]: 29，老一辈，告诉你，不要打孙子，一打就是错。
+                - paragraph [ref=f7e183]: 30，母亲，告诉你，蹲着买药，弯腰买零食买茶要说自己喝。
+                - paragraph [ref=f7e184]: 31，社会，告诉你，坐异性的车，不坐副驾驶坐领导的车，不坐后排。
+                - paragraph [ref=f7e185]: 32，朋友，告诉你，别人请客吃饭，记得客不带客，这是"规矩".
+                - paragraph [ref=f7e186]:
+                  - text: 33，20年老司机，告诉你，市区最怕"
+                  - link "鬼探头" [ref=f7e188] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E9%AC%BC%E6%8E%A2%E5%A4%B4&zhida_source=entity
+                  - text: "\"，高速最怕追尾。"
+                - paragraph [ref=f7e191]: 34，30年卡车司机，告诉你，车玻璃水千万不能缺了，关键时刻能保命。
+                - paragraph [ref=f7e192]: 35，服装店经理告诉你服装店的镜子显瘦；服装店的灯光，衬肤色，你怎么搭都好看。
+                - paragraph [ref=f7e193]: 36，牙科诊所告诉你进价百八十的牙会翻10倍卖给你，只因你需要它。
+                - paragraph [ref=f7e194]:
+                  - text: 37，
+                  - link "外包经理" [ref=f7e196] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E5%A4%96%E5%8C%85%E7%BB%8F%E7%90%86&zhida_source=entity
+                  - text: ，告诉你，三千多招不到一个民工，却可以招到一个大学生
+                - paragraph [ref=f7e199]: 38，婚庆，告诉你，道具反复用，除了主持人费点口水外，基本没有损耗。
+                - paragraph [ref=f7e200]: 39，废品回收站：告诉你：利润大，竞争小，雇几个人干活，1年房车就出来了。
+                - paragraph [ref=f7e201]:
+                  - text: 40，
+                  - link "丧葬品行业" [ref=f7e203] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E4%B8%A7%E8%91%AC%E5%93%81%E8%A1%8C%E4%B8%9A&zhida_source=entity
+                  - text: ，告诉你：利润高，没人还价，挣多挣少全看你敢不敢要。
+                - paragraph [ref=f7e206]: 41，卖水果，告诉你：反季水果，要少吃。
+                - paragraph [ref=f7e207]:
+                  - text: 42，
+                  - link "HR" [ref=f7e209] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=HR&zhida_source=entity
+                  - text: ，告诉你，3K到8K就是3K，工资面议就是工资低，
+                  - link "弹性工作制" [ref=f7e213] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E5%BC%B9%E6%80%A7%E5%B7%A5%E4%BD%9C%E5%88%B6&zhida_source=entity
+                  - text: 就是经常加班。
+                - paragraph [ref=f7e216]: 43，护士告诉你住院输液不严重是可以回家的，不要傻乎乎的问医生，可不可以回家。
+                - paragraph [ref=f7e217]: 44，交警叔叔，告诉你，车祸大出血时，如果伤者口渴，千万不要给他喝水。
+                - paragraph [ref=f7e218]:
+                  - text: 45，
+                  - link "反诈中心" [ref=f7e220] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E5%8F%8D%E8%AF%88%E4%B8%AD%E5%BF%83&zhida_source=entity
+                  - text: ，告诉你，扫码免费领鸡蛋你领的只是一筐鸡蛋，他出卖的却是你的个人信息
+                - paragraph [ref=f7e223]:
+                  - text: 46，网店客服，告诉你，要想不踩坑，除了看差评，还要看有没有
+                  - link "运费险" [ref=f7e225] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E8%BF%90%E8%B4%B9%E9%99%A9&zhida_source=entity
+                  - text: ，有运费险的商品，质量都不会太差。
+                - paragraph [ref=f7e228]: 47，水产厂家，告诉你，丸子蟹排火腿肠等等，都是注了胶水的。
+                - paragraph [ref=f7e229]: 48，运营商，告诉你，流量超了，扣你很多，你给客服电话投诉说没有收到超出的短信通知，可以要回超出的话费。
+                - paragraph [ref=f7e230]:
+                  - text: 49，
+                  - link "微商" [ref=f7e232] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E5%BE%AE%E5%95%86&zhida_source=entity
+                  - text: ，告诉你，某东某宝买的东西，可能是从拼夕夕发货的。
+                - paragraph [ref=f7e235]:
+                  - text: 50，
+                  - link "医美行业" [ref=f7e237] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E5%8C%BB%E7%BE%8E%E8%A1%8C%E4%B8%9A&zhida_source=entity
+                  - text: ，告诉你，医美是提前透支你身体里原有的物质罢了，上了40,50岁后，皮肤会比正常人老的快。
+                - paragraph [ref=f7e240]: 51，农贸市场，告诉你，买鱼，多看称，杀鱼，别走开!
+                - paragraph [ref=f7e241]:
+                  - text: 52，早餐摊，告诉你，少吃
+                  - link "混沌" [ref=f7e243] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E6%B7%B7%E6%B2%8C&zhida_source=entity
+                  - text: ，不吃第一轮肉包。
+                - paragraph [ref=f7e246]: 53，游泳馆，告诉你，水半个月都不换一次，但却看起来很蓝，很干净，其实是加了某些特殊东西。
+                - paragraph [ref=f7e247]: 54，外卖店，告诉你，现炒是不可能又来不及的事，用料理包，才能又快又赚钱。
+                - paragraph [ref=f7e248]: 55，火锅店，告诉你，有些老板从不吃自家的火锅，有些是油会回收，这样才可以越来越香。
+                - paragraph [ref=f7e249]: 56，服务员，告诉你，一直不上菜的话就说 没做就退掉，立马给你先做好。
+                - paragraph [ref=f7e250]: 57，房产销售，告诉你，1楼，4楼，18楼与顶楼，谨慎购买!买时不觉得，卖时就后悔。
+                - paragraph [ref=f7e251]: 58，酒吧，告诉你，几毛钱的酒卖上百，而且很多酒不正。
+                - paragraph [ref=f7e252]:
+                  - text: 59，动物葬礼行业，告诉你，
+                  - link "宠物殡葬" [ref=f7e254] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E5%AE%A0%E7%89%A9%E6%AE%A1%E8%91%AC&zhida_source=entity
+                  - text: ，一颗安乐死的药，成本几块，卖几百。
+                - paragraph [ref=f7e257]: 60，装修行业，告诉你，金三四银九十是装修旺季，但7,8月却是看装修的好季节。手，
+                - paragraph [ref=f7e258]:
+                  - text: 61，
+                  - link "月子中心" [ref=f7e260] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E6%9C%88%E5%AD%90%E4%B8%AD%E5%BF%83&zhida_source=entity
+                  - text: ，告诉你，里面的
+                  - link "月嫂" [ref=f7e264] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E6%9C%88%E5%AB%82&zhida_source=entity
+                  - text: 都是新手，有经验的月嫂不去。
+                - paragraph [ref=f7e267]: 62，蔬菜批发市场，告诉你，给菜上面沾一点土，就说自己的是纯绿色食品，没有农药化肥
+                - paragraph [ref=f7e268]: 63，保健品，告诉你，卖得好，有四点原因：广告做得好，销售嘴很甜，味道还不错，老人特怕死。
+                - paragraph [ref=f7e269]:
+                  - text: 64，
+                  - link "工程行业" [ref=f7e271] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=275120681&content_type=Article&match_order=1&q=%E5%B7%A5%E7%A8%8B%E8%A1%8C%E4%B8%9A&zhida_source=entity
+                  - text: ，告诉你，逢年过节最忙，甲方，监理，第三方，监理站，跑到位了验收快。
+                - paragraph [ref=f7e274]: 文字来源于网络，侵删~
+                - separator [ref=f7e275]
+                - paragraph [ref=f7e276]:
+                  - generic [ref=f7e277]:
+                    - text: 暮雨资源库（
+                    - link "www.muyuziyuanku.com" [ref=f7e278] [cursor=pointer]:
+                      - /url: https://link.zhihu.com/?target=http%3A//www.muyuziyuanku.com
+                  - text: ）
+                - paragraph [ref=f7e279]: 这算是一个妥妥的 “ 万能小卖部 ”，啥实用资源都能找到 —— 各类考试课程、影视资源，还有职场办公工具、付费教程、壁纸图片，常见的基本都覆盖了。
+                - paragraph [ref=f7e280]: 需要啥稀缺资源还能留言，站长会及时更新补充，关键是所有资源都能免费拿，不用花一分钱，对咱们找资料的人来说太省心了。
+              - button "发布于 2026-05-19 09:08・上海" [ref=f7e281]
+              - generic [ref=f7e285]:
+                - generic [ref=f7e286]:
+                  - button "赞同 6586" [ref=f7e288] [cursor=pointer]
+                  - button "反对" [ref=f7e292] [cursor=pointer]
+                - button [ref=f7e296] [cursor=pointer]
+                - button "收藏" [ref=f7e300] [cursor=pointer]: "9520"
+                - button "喜欢" [ref=f7e304] [cursor=pointer]: "613"
+                - button [ref=f7e310] [cursor=pointer]
+                - button [ref=f7e314] [cursor=pointer]
+                - button [ref=f7e320] [cursor=pointer]
+                - button [ref=f7e328] [cursor=pointer]
+            - generic [ref=f7e334]:
+              - generic [ref=f7e343]:
+                - generic: 理性发言，友善互动
+                - textbox [ref=f7e345]
+              - generic [ref=f7e349]:
+                - generic [ref=f7e350]:
+                  - generic [ref=f7e351]: 324 条评论
+                  - generic [ref=f7e353]:
+                    - generic [ref=f7e354] [cursor=pointer]: 默认
+                    - generic [ref=f7e355] [cursor=pointer]: 最新
+                - generic [ref=f7e357]:
+                  - generic [ref=f7e358]:
+                    - generic [ref=f7e359]:
+                      - link [ref=f7e362] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/379e00e0dd4b649697006da1074bd3e9
+                        - img "我好好说你好好听" [ref=f7e363]
+                      - generic [ref=f7e364]:
+                        - link "我好好说你好好听" [ref=f7e369] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/379e00e0dd4b649697006da1074bd3e9
+                        - paragraph [ref=f7e373]: 上厕所前，一定要带纸，万一你小号的时候突然来了大号就来不及了
+                        - generic [ref=f7e374]:
+                          - generic [ref=f7e375]: 05-20 · 河南 · 热评
+                          - generic [ref=f7e377]:
+                            - button [ref=f7e378] [cursor=pointer]
+                            - button [ref=f7e382] [cursor=pointer]
+                    - button [ref=f7e386] [cursor=pointer]
+                  - generic [ref=f7e390]:
+                    - generic [ref=f7e391]:
+                      - link [ref=f7e394] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/c4ee26af9de505296acac93c3c6dcd57
+                        - img "科学家希卡利" [ref=f7e395]
+                      - generic [ref=f7e396]:
+                        - link "科学家希卡利" [ref=f7e401] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/c4ee26af9de505296acac93c3c6dcd57
+                        - generic [ref=f7e404]: 螺丝厂干活的告诉你，201不锈钢的机械强度 屈服强度比304高，机械设备用201是正常的。买餐具才要304和316。游乐场设施的承重结构通常是Q235 Q355，紧固件40Cr 42Cr之类10.9级算高强度的。一般只有护栏是不锈钢，201或304不影响。
+                        - generic [ref=f7e405]:
+                          - generic [ref=f7e406]: 05-20 · 广东 · 热评
+                          - generic [ref=f7e408]:
+                            - button [ref=f7e409] [cursor=pointer]
+                            - button [ref=f7e413] [cursor=pointer]
+                    - button [ref=f7e417] [cursor=pointer]
+                  - generic [ref=f7e421]:
+                    - generic [ref=f7e422]:
+                      - link [ref=f7e425] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/758519a2ba1f554ea650dbe598e7765a
+                        - img "一枝花" [ref=f7e426]
+                      - generic [ref=f7e427]:
+                        - link "一枝花" [ref=f7e432] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/758519a2ba1f554ea650dbe598e7765a
+                        - paragraph [ref=f7e436]: 餐馆店 告诉你，基本上很多菜 只要表面不脏，基本都不会洗；
+                        - generic [ref=f7e437]:
+                          - generic [ref=f7e438]: 05-20 · 广东 · 热评
+                          - generic [ref=f7e440]:
+                            - button [ref=f7e441] [cursor=pointer]
+                            - button [ref=f7e445] [cursor=pointer]
+                    - button [ref=f7e449] [cursor=pointer]
+                  - generic [ref=f7e453]:
+                    - generic [ref=f7e454]:
+                      - link [ref=f7e457] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/c8e9bdac0cade86200fa4ae6b4d6a762
+                        - img "晚风漫星河" [ref=f7e458]
+                      - generic [ref=f7e459]:
+                        - link "晚风漫星河" [ref=f7e464] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/c8e9bdac0cade86200fa4ae6b4d6a762
+                        - generic [ref=f7e469]: 医生告诉你 熬夜损伤不可逆，周末睡多久，都没法修复熬夜带来的疲惫。
+                        - generic [ref=f7e470]:
+                          - generic [ref=f7e471]: 05-22 · 山西
+                          - generic [ref=f7e473]:
+                            - button [ref=f7e474] [cursor=pointer]
+                            - button [ref=f7e478] [cursor=pointer]
+                    - button [ref=f7e482] [cursor=pointer]
+                  - generic [ref=f7e486]:
+                    - generic [ref=f7e487]:
+                      - link [ref=f7e490] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/d372c37d4a35dfd92ecd7ac90dca459e
+                        - img "王朝" [ref=f7e491]
+                      - generic [ref=f7e492]:
+                        - link "王朝" [ref=f7e497] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/d372c37d4a35dfd92ecd7ac90dca459e
+                        - paragraph [ref=f7e501]:
+                          - text: 做主板研发的：电脑有问题直接上网搜，比问我强多了
+                          - img "[大笑]" [ref=f7e502]
+                        - generic [ref=f7e503]:
+                          - generic [ref=f7e504]: 05-21 · 上海
+                          - generic [ref=f7e506]:
+                            - button [ref=f7e507] [cursor=pointer]
+                            - button [ref=f7e511] [cursor=pointer]
+                    - generic [ref=f7e516]:
+                      - link [ref=f7e519] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/4805c304c4e518da13df1f793400d8bb
+                        - img "阿阿阿阿阿阿" [ref=f7e520]
+                      - generic [ref=f7e521]:
+                        - link "阿阿阿阿阿阿" [ref=f7e526] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/4805c304c4e518da13df1f793400d8bb
+                        - paragraph [ref=f7e530]: 电脑有问题先重启，重启无效再想办法
+                        - generic [ref=f7e531]:
+                          - generic [ref=f7e532]: 05-26 · 江苏
+                          - generic [ref=f7e534]:
+                            - button [ref=f7e535] [cursor=pointer]
+                            - button [ref=f7e539] [cursor=pointer]
+                    - generic [ref=f7e544]:
+                      - link [ref=f7e547] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/6e1068e7bd4c4a90a7bb19e667a784e6
+                        - img "滕叔学习资源" [ref=f7e548]
+                      - generic [ref=f7e549]:
+                        - link "滕叔学习资源" [ref=f7e554] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/6e1068e7bd4c4a90a7bb19e667a784e6
+                        - paragraph [ref=f7e558]:
+                          - img "[赞]" [ref=f7e559]
+                          - img "[赞]" [ref=f7e560]
+                          - img "[赞]" [ref=f7e561]
+                          - img "[捂脸]" [ref=f7e562]
+                        - generic [ref=f7e563]:
+                          - generic [ref=f7e564]: 07-07 · 浙江
+                          - generic [ref=f7e566]:
+                            - button [ref=f7e567] [cursor=pointer]
+                            - button [ref=f7e571] [cursor=pointer]
+                  - generic [ref=f7e575]:
+                    - generic [ref=f7e576]:
+                      - link [ref=f7e579] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/22ec73140c639502a1043b3a6399fc60
+                        - img "红帽大灰狼" [ref=f7e580]
+                      - generic [ref=f7e581]:
+                        - link "红帽大灰狼" [ref=f7e586] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/22ec73140c639502a1043b3a6399fc60
+                        - generic [ref=f7e591]: 我做过酒店前台 有时候空闲时候也做过酒店清洁工 做过私人酒店也做过连锁的 酒店的杯子和烧水壶确实别用 因为阿姨一般情况下是不会去管的 就看一眼里面有没有水 倒了就行 上面说的浴巾毛巾别用会擦马桶 唉说实话只要不是那种小宾馆 床单被套都是自己洗的 一般的酒店都是请专门公司 来清洗的 会洗 会消毒 会高温的 比你家里面那个还干净 有时候公司送过来我们拿着都是热乎的 主要是 阿姨给不给你换的问题 教大家一个小妙招 首先是看床单被套 有一些阿姨忙了 上一个人没有怎么睡过 他们不会换的 哪怎么看呢？ 到酒店先把被子轻轻扯开 看床单和床垫有没有间隙 就是有没有印在床垫上面 这是分块的 很明显的 因为有人压过 如果整体都比较平常 那就没事 还有就是浴巾 摸一下湿不湿润 有没有异味 新送来的 会有一股消毒过（很弱）的味道 就是紫外灯打过那种 具体参考理发店洗完头给你们的那个消毒过的毛巾 就是那种味道 还有就是判断贴身的这种 酒店卫生程度 要看被芯 这是你们一般不会去关注的 所以里面会有血 有尿 有吃的那些油 很多的 你们下次住酒店一定要注意这个问题
+                        - generic [ref=f7e592]:
+                          - generic [ref=f7e593]: 05-22 · 天津
+                          - generic [ref=f7e595]:
+                            - button [ref=f7e596] [cursor=pointer]
+                            - button [ref=f7e600] [cursor=pointer]
+                    - button [ref=f7e604] [cursor=pointer]
+                  - generic [ref=f7e608]:
+                    - generic [ref=f7e609]:
+                      - link [ref=f7e612] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/d364f571b4b5c80e8b693be45c9843bf
+                        - img "katrina 2657" [ref=f7e613]
+                      - generic [ref=f7e614]:
+                        - link "katrina 2657" [ref=f7e619] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/d364f571b4b5c80e8b693be45c9843bf
+                        - generic [ref=f7e624]: 18楼是二次供水的中转站，全是管道
+                        - generic [ref=f7e625]:
+                          - generic [ref=f7e626]: 05-21 · 重庆
+                          - generic [ref=f7e628]:
+                            - button [ref=f7e629] [cursor=pointer]
+                            - button [ref=f7e633] [cursor=pointer]
+                    - button [ref=f7e637] [cursor=pointer]
+                  - generic [ref=f7e641]:
+                    - generic [ref=f7e642]:
+                      - link [ref=f7e645] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/edc6d7af439658caa0a8c633b693682a
+                        - img "清净" [ref=f7e646]
+                      - generic [ref=f7e647]:
+                        - link "清净" [ref=f7e652] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/edc6d7af439658caa0a8c633b693682a
+                        - generic [ref=f7e657]: 做老师，尽好自己的责任即可，千万不要有救世主心态，其他事亦然。
+                        - generic [ref=f7e658]:
+                          - generic [ref=f7e659]: 05-25 · 河北
+                          - generic [ref=f7e661]:
+                            - button [ref=f7e662] [cursor=pointer]
+                            - button [ref=f7e666] [cursor=pointer]
+                    - generic [ref=f7e671]:
+                      - link [ref=f7e674] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/478ea3d92f8f515758359eac8a7f06d1
+                        - img "Serena" [ref=f7e675]
+                      - generic [ref=f7e676]:
+                        - link "Serena" [ref=f7e681] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/478ea3d92f8f515758359eac8a7f06d1
+                        - generic [ref=f7e686]: 尊重他人命运。
+                        - generic [ref=f7e687]:
+                          - generic [ref=f7e688]: 06-10 · 上海
+                          - generic [ref=f7e690]:
+                            - button [ref=f7e691] [cursor=pointer]
+                            - button [ref=f7e695] [cursor=pointer]
+                    - generic [ref=f7e700]:
+                      - link [ref=f7e703] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/729984cec1505a96f60da54702e56037
+                        - img "昆仑山" [ref=f7e704]
+                      - generic [ref=f7e705]:
+                        - link "昆仑山" [ref=f7e710] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/729984cec1505a96f60da54702e56037
+                        - generic [ref=f7e715]: 事实上是一句话可以救人也可以害人，不要过多纠缠，但一句话点醒迷茫的孩子还是积德有好报的，往往这个孩子将来也会感谢的。毕竟很多大人不靠谱，早醒悟过来就能改变这个世界一些。当一个群体都臭了的时候，谁也不可能有好名声！
+                        - generic [ref=f7e716]:
+                          - generic [ref=f7e717]: 07-04 · 陕西
+                          - generic [ref=f7e719]:
+                            - button [ref=f7e720] [cursor=pointer]
+                            - button [ref=f7e724] [cursor=pointer]
+                  - generic [ref=f7e728]:
+                    - generic [ref=f7e729]:
+                      - link [ref=f7e732] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/a14053657f3b2ede3475bb7de7c15fd7
+                        - img "晴明林间花映月" [ref=f7e733]
+                      - generic [ref=f7e734]:
+                        - link "晴明林间花映月" [ref=f7e739] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/a14053657f3b2ede3475bb7de7c15fd7
+                        - generic [ref=f7e742]: 33年老厨师实名反对。正常多数的饭店对食材用料极其严格，原料选购比一般家庭主妇采购更为专业。操作和卫生也有足够的职业操守加持。我自己在家也做饭，但是，有很多需要高汤或者加工繁复的菜品也没有在饭店厨房做出来的好。
+                        - generic [ref=f7e743]:
+                          - generic [ref=f7e744]: 05-23 · 北京
+                          - generic [ref=f7e746]:
+                            - button [ref=f7e747] [cursor=pointer]
+                            - button [ref=f7e751] [cursor=pointer]
+                    - button [ref=f7e755] [cursor=pointer]
+                  - generic [ref=f7e759]:
+                    - generic [ref=f7e760]:
+                      - link [ref=f7e763] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/9ee5fe8588964d656a58bc3092727f99
+                        - img "慢头姐" [ref=f7e764]
+                      - generic [ref=f7e765]:
+                        - link "慢头姐" [ref=f7e770] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/9ee5fe8588964d656a58bc3092727f99
+                        - paragraph [ref=f7e774]: 三四月装修是对的，七八月装修的温度太高腻子、水泥、涂料都容易容易裂口。
+                        - generic [ref=f7e775]:
+                          - generic [ref=f7e776]: 05-21 · 四川
+                          - generic [ref=f7e778]:
+                            - button [ref=f7e779] [cursor=pointer]
+                            - button [ref=f7e783] [cursor=pointer]
+                    - generic [ref=f7e788]:
+                      - link [ref=f7e791] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/people/927a66e1dd19e73cf3d6aa2bacba0eba
+                        - img "比较胖" [ref=f7e792]
+                      - generic [ref=f7e793]:
+                        - link "比较胖" [ref=f7e798] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/people/927a66e1dd19e73cf3d6aa2bacba0eba
+                        - generic [ref=f7e801]: 有裂口早发现早纠正，比交付后再返工强。
+                        - generic [ref=f7e802]:
+                          - generic [ref=f7e803]: 05-22 · 上海
+                          - generic [ref=f7e805]:
+                            - button [ref=f7e806] [cursor=pointer]
+                            - button [ref=f7e810] [cursor=pointer]
+                - generic [ref=f7e814] [cursor=pointer]: 点击查看全部评论
+              - generic [ref=f7e827]:
+                - generic: 理性发言，友善互动
+                - textbox [ref=f7e829]
+          - generic [ref=f7e833]:
+            - generic "边栏锚点"
+            - generic [ref=f7e834]:
+              - complementary "关于作者" [ref=f7e835]:
+                - generic [ref=f7e839]:
+                  - link [ref=f7e842] [cursor=pointer]:
+                    - /url: //www.zhihu.com/people/96-8-13-91-20
+                    - img "金字塔黑暗之谜" [ref=f7e843]
+                  - link "金字塔黑暗之谜" [ref=f7e847] [cursor=pointer]:
+                    - /url: //www.zhihu.com/people/96-8-13-91-20
+                - generic [ref=f7e848]:
+                  - generic [ref=f7e850]:
+                    - link "回答 2" [ref=f7e851] [cursor=pointer]:
+                      - /url: //www.zhihu.com/people/96-8-13-91-20/answers
+                      - generic [ref=f7e852]:
+                        - generic [ref=f7e853]: 回答
+                        - strong [ref=f7e854]: "2"
+                    - link "文章 55" [ref=f7e855] [cursor=pointer]:
+                      - /url: //www.zhihu.com/people/96-8-13-91-20/posts
+                      - generic [ref=f7e856]:
+                        - generic [ref=f7e857]: 文章
+                        - strong [ref=f7e858]: "55"
+                    - link "关注者 693" [ref=f7e859] [cursor=pointer]:
+                      - /url: //www.zhihu.com/people/96-8-13-91-20/followers
+                      - generic [ref=f7e860]:
+                        - generic [ref=f7e861]: 关注者
+                        - strong [ref=f7e862]: "693"
+                  - generic [ref=f7e863]:
+                    - button [ref=f7e864] [cursor=pointer]
+                    - button [ref=f7e868] [cursor=pointer]
+              - generic [ref=f7e873]:
+                - generic [ref=f7e874]:
+                  - generic [ref=f7e877]: 大家都在搜
+                  - button "换一换" [ref=f7e878] [cursor=pointer]
+                - generic [ref=f7e881]:
+                  - generic [ref=f7e882] [cursor=pointer]:
+                    - link "美通缉重犯在华东师范大学任职 413 万" [ref=f7e884]:
+                      - /url: https://www.zhihu.com/search?q=%E7%BE%8E%E9%80%9A%E7%BC%89%E9%87%8D%E7%8A%AF%E5%9C%A8%E5%8D%8E%E4%B8%9C%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6%E4%BB%BB%E8%81%8C&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "美通缉重犯在华东师范大学任职" [ref=f7e885]
+                      - generic [ref=f7e886]: 413 万
+                    - generic [ref=f7e887]: 热
+                  - generic [ref=f7e888] [cursor=pointer]:
+                    - link "上海 6 岁女孩基因编辑试验后死亡 341 万" [ref=f7e890]:
+                      - /url: https://www.zhihu.com/search?q=%E4%B8%8A%E6%B5%B7+6+%E5%B2%81%E5%A5%B3%E5%AD%A9%E5%9F%BA%E5%9B%A0%E7%BC%96%E8%BE%91%E8%AF%95%E9%AA%8C%E5%90%8E%E6%AD%BB%E4%BA%A1&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "上海 6 岁女孩基因编辑试验后死亡" [ref=f7e891]
+                      - generic [ref=f7e892]: 341 万
+                    - generic [ref=f7e893]: 热
+                  - generic [ref=f7e894] [cursor=pointer]:
+                    - link "小米澎程技术发布会 337 万" [ref=f7e896]:
+                      - /url: https://www.zhihu.com/search?q=%E5%B0%8F%E7%B1%B3%E6%BE%8E%E7%A8%8B%E6%8A%80%E6%9C%AF%E5%8F%91%E5%B8%83%E4%BC%9A&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "小米澎程技术发布会" [ref=f7e897]
+                      - generic [ref=f7e898]: 337 万
+                    - generic [ref=f7e899]: 热
+                  - link "天价退票费全额退了 335 万" [ref=f7e902] [cursor=pointer]:
+                    - /url: https://www.zhihu.com/search?q=%E5%A4%A9%E4%BB%B7%E9%80%80%E7%A5%A8%E8%B4%B9%E5%85%A8%E9%A2%9D%E9%80%80%E4%BA%86&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                    - generic "天价退票费全额退了" [ref=f7e903]
+                    - generic [ref=f7e904]: 335 万
+                  - generic [ref=f7e905] [cursor=pointer]:
+                    - link "人生选择模拟器 329 万" [ref=f7e907]:
+                      - /url: https://event.zhihu.com/renshengxuanze/
+                      - generic "人生选择模拟器" [ref=f7e908]
+                      - generic [ref=f7e909]: 329 万
+                    - generic [ref=f7e910]: 活动
+                  - link "东野圭吾去世 323 万" [ref=f7e913] [cursor=pointer]:
+                    - /url: https://www.zhihu.com/search?q=%E4%B8%9C%E9%87%8E%E5%9C%AD%E5%90%BE%E5%8E%BB%E4%B8%96&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                    - generic "东野圭吾去世" [ref=f7e914]
+                    - generic [ref=f7e915]: 323 万
+                  - link "343 斤博主良子峨眉山徒步晕倒 320 万" [ref=f7e918] [cursor=pointer]:
+                    - /url: https://www.zhihu.com/search?q=343+%E6%96%A4%E5%8D%9A%E4%B8%BB%E8%89%AF%E5%AD%90%E5%B3%A8%E7%9C%89%E5%B1%B1%E5%BE%92%E6%AD%A5%E6%99%95%E5%80%92&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                    - generic "343 斤博主良子峨眉山徒步晕倒" [ref=f7e919]
+                    - generic [ref=f7e920]: 320 万
+                  - link "韩国股市今年第九次熔断 315 万" [ref=f7e923] [cursor=pointer]:
+                    - /url: https://www.zhihu.com/search?q=%E9%9F%A9%E5%9B%BD%E8%82%A1%E5%B8%82%E4%BB%8A%E5%B9%B4%E7%AC%AC%E4%B9%9D%E6%AC%A1%E7%86%94%E6%96%AD&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                    - generic "韩国股市今年第九次熔断" [ref=f7e924]
+                    - generic [ref=f7e925]: 315 万
+                  - generic [ref=f7e926] [cursor=pointer]:
+                    - link "柯洁击败党毅飞夺冠 282 万" [ref=f7e928]:
+                      - /url: https://www.zhihu.com/search?q=%E6%9F%AF%E6%B4%81%E5%87%BB%E8%B4%A5%E5%85%9A%E6%AF%85%E9%A3%9E%E5%A4%BA%E5%86%A0&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "柯洁击败党毅飞夺冠" [ref=f7e929]
+                      - generic [ref=f7e930]: 282 万
+                    - generic [ref=f7e931]: 热
+                  - generic [ref=f7e932] [cursor=pointer]:
+                    - link "李小璐首度公开与贾乃亮离婚时间 267 万" [ref=f7e934]:
+                      - /url: https://www.zhihu.com/search?q=%E6%9D%8E%E5%B0%8F%E7%92%90%E9%A6%96%E5%BA%A6%E5%85%AC%E5%BC%80%E4%B8%8E%E8%B4%BE%E4%B9%83%E4%BA%AE%E7%A6%BB%E5%A9%9A%E6%97%B6%E9%97%B4&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "李小璐首度公开与贾乃亮离婚时间" [ref=f7e935]
+                      - generic [ref=f7e936]: 267 万
+                    - generic [ref=f7e937]: 热
+        - complementary "推荐阅读" [ref=f7e939]:
+          - heading "推荐阅读" [level=3] [ref=f7e940]
+          - list [ref=f7e941]:
+            - link "99%的人不知道的隐秘信息差 1，学英语的：建议大家用翻译器，比用我还快。 2，学兽医的：有部分宠物医院做绝育不便宜但确实很快，为了不让主人心里不平衡，会在手术室摸会鱼，延长一下手术时间。 3，微商，告诉你，某… 冒冒" [ref=f7e942] [cursor=pointer]:
+              - /url: https://zhuanlan.zhihu.com/p/2040529763157144113
+              - generic [ref=f7e943]:
+                - heading "99%的人不知道的隐秘信息差" [level=1] [ref=f7e944]
+                - paragraph [ref=f7e945]: 1，学英语的：建议大家用翻译器，比用我还快。 2，学兽医的：有部分宠物医院做绝育不便宜但确实很快，为了不让主人心里不平衡，会在手术室摸会鱼，延长一下手术时间。 3，微商，告诉你，某…
+                - generic [ref=f7e946]: 冒冒
+            - link "2018高考，看大学生进入社会前的数据，会发现隐藏的问题 2018高考，看大学生进入社会前的数据，会发现隐藏的问题 老满说高考 发表于高考志愿指..." [ref=f7e948] [cursor=pointer]:
+              - /url: https://zhuanlan.zhihu.com/p/38639748
+              - generic [ref=f7e949]:
+                - img "2018高考，看大学生进入社会前的数据，会发现隐藏的问题" [ref=f7e950]
+                - heading "2018高考，看大学生进入社会前的数据，会发现隐藏的问题" [level=1] [ref=f7e951]
+                - generic [ref=f7e952]:
+                  - generic [ref=f7e953]: 老满说高考
+                  - generic [ref=f7e954]: 发表于高考志愿指...
+            - link "内向社恐的人最适合这7个专业！ 越来越多的同学在毕业后，由于自己性格的原因，不敢去做专业所面向的职业。 社恐实在是太难了，所以今天就来给大家盘点一下7类就业前景好，且适合“内向”同学就读的专业~ 01 计算机类专业… 我是咸鱼" [ref=f7e955] [cursor=pointer]:
+              - /url: https://zhuanlan.zhihu.com/p/397074557
+              - generic [ref=f7e956]:
+                - heading "内向社恐的人最适合这7个专业！" [level=1] [ref=f7e957]
+                - paragraph [ref=f7e958]: 越来越多的同学在毕业后，由于自己性格的原因，不敢去做专业所面向的职业。 社恐实在是太难了，所以今天就来给大家盘点一下7类就业前景好，且适合“内向”同学就读的专业~ 01 计算机类专业…
+                - generic [ref=f7e959]: 我是咸鱼
+            - link "今日神段丨别人是怎么误解你的专业的？ 今日神段丨别人是怎么误解你的专业的？ 字媒体" [ref=f7e961] [cursor=pointer]:
+              - /url: https://zhuanlan.zhihu.com/p/77917501
+              - generic [ref=f7e962]:
+                - img "今日神段丨别人是怎么误解你的专业的？" [ref=f7e963]
+                - heading "今日神段丨别人是怎么误解你的专业的？" [level=1] [ref=f7e964]
+                - generic [ref=f7e965]: 字媒体
+            - button [ref=f7e967] [cursor=pointer]
+    - complementary:
+      - button "回到顶部" [ref=f7e970] [cursor=pointer]
+  - combobox [ref=f7e977] [cursor=pointer]
+  - combobox [ref=f7e984] [cursor=pointer]

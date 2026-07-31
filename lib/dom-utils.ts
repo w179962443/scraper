@@ -72,6 +72,40 @@ export function textOf(
   return normalizeText(clone.textContent);
 }
 
+// 块级元素之间在 textContent 里没有天然的空白分隔，逐字拼接会把不同段落粘在
+// 一起。问题描述这类由多段/多行信息组成的字段依赖换行才能保持可读，因此这里
+// 单独提供一个保留换行的版本，而不是直接改 textOf（会影响已有字段的行为）。
+const BLOCK_TAGS = 'p, div, li, h1, h2, h3, h4, h5, h6, blockquote, figure, figcaption';
+
+/**
+ * 和 textWithLineBreaks 的区别：调用方已经拿到目标元素（例如同时还要基于
+ * 同一个节点提取图片），不需要再重新查询一次选择器。
+ */
+export function textWithLineBreaksFromElement(element: Element, fallback = ''): string {
+  const clone = element.cloneNode(true) as Element;
+  // 同时去掉“展开全文”一类的按钮，避免它们的文案混进正文。
+  clone.querySelectorAll(`${NON_TEXT_TAGS}, button`).forEach((node) => node.remove());
+  clone.querySelectorAll('br').forEach((node) => node.replaceWith('\n'));
+  clone.querySelectorAll(BLOCK_TAGS).forEach((node) => node.append('\n'));
+
+  const lines = (clone.textContent ?? '')
+    .split('\n')
+    .map((line) => normalizeText(line))
+    .filter((line) => line.length > 0);
+
+  return lines.length > 0 ? lines.join('\n') : fallback;
+}
+
+export function textWithLineBreaks(
+  root: ParentNode,
+  selector: string | string[],
+  fallback = '',
+): string {
+  const element = firstElement(root, Array.isArray(selector) ? selector : [selector]);
+  if (!element) return fallback;
+  return textWithLineBreaksFromElement(element, fallback);
+}
+
 export function attrOf(
   root: ParentNode,
   selector: string,

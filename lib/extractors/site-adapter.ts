@@ -8,6 +8,7 @@ import {
   normalizeText,
   parseInertHtml,
   textOf,
+  textWithLineBreaksFromElement,
 } from '../dom-utils';
 
 /**
@@ -55,6 +56,12 @@ export function detectPageType(document: Document, url: URL): string {
     return 'question';
   }
 
+  // 专栏文章只出现在 zhuanlan.zhihu.com 这个子域名下，必须同时校验 hostname，
+  // 避免误判其他域名下恰好带 /p/数字 路径的页面。
+  if (url.hostname === 'zhuanlan.zhihu.com' && /^\/p\/\d+\/?$/.test(url.pathname)) {
+    return 'article';
+  }
+
   return 'unsupported';
 }
 
@@ -68,8 +75,10 @@ function extractByPageType(
       return [extractAnswerDetail(document, url)];
     case 'question':
       return extractQuestionAnswers(document, url);
+    case 'article':
+      return [extractArticleDetail(document, url)];
     default:
-      throw new Error('当前仅支持知乎问题页和回答详情页。');
+      throw new Error('当前仅支持知乎问题页、回答详情页和专栏文章页。');
   }
 }
 
@@ -100,6 +109,22 @@ function extractQuestionAnswers(document: Document, url: URL): DataRecord[] {
   }).map((answer) => extractAnswerRecord(answer, document, url));
 }
 
+function extractArticleDetail(document: Document, url: URL): DataRecord {
+  const contentNode = firstElement(document, ARTICLE_CONTENT_SELECTORS);
+  if (!contentNode) {
+    throw new Error('文章正文尚未加载完成，请稍后重试。');
+  }
+
+  return {
+    articleId: articleIdFromUrl(url.href),
+    articleTitle: textOf(document, ['h1.Post-Title']),
+    articleUrl: url.href,
+    authorName: textOf(document, ['.Post-Author .AuthorInfo-name', '.AuthorInfo-name']),
+    articleText: textWithLineBreaksFromElement(contentNode).slice(0, 50_000),
+    media: extractMedia(contentNode, url),
+  };
+}
+
 // 正文容器的候选选择器，按优先级排列。`.RichContent-inner` 是真实渲染的
 // 富文本；`[itemprop="text"]` 只是页面提供的结构化数据兜底，两者都命中时
 // 必须优先用前者，不能依赖 querySelector 对逗号选择器的 DOM 顺序匹配，
@@ -110,6 +135,34 @@ const CONTENT_SELECTORS = ['.RichContent-inner', '[itemprop="text"]'];
 const IMAGE_ATTRS = ['data-original', 'data-actualsrc', 'data-src', 'src'];
 const VIDEO_ATTRS = ['data-src', 'src'];
 
+// 问题描述（背景/条件等详细信息）容器。知乎默认只渲染一段折叠摘要（末尾带
+// 省略号，DOM 里就是 `<div class="QuestionRichText ..."><span itemprop="text">`），
+// 点击“显示全部”之后才会换成完整富文本 `<span class="RichText ztext" itemprop="text">`
+// （包含 <p>/<figure><img> 等）。两种状态都用同一个外层类名 `.QuestionRichText`，
+// 因此优先匹配展开后才会出现的 `.RichText` 子节点，取不到时退回外层容器，
+// 这样至少能拿到折叠摘要，而不是整段缺失。
+const QUESTION_DETAIL_SELECTORS = ['.QuestionRichText .RichText', '.QuestionRichText'];
+
+// 专栏文章正文容器。真实渲染内容在 `.Post-RichTextContainer` 内部的
+// `.RichText.Post-RichText`（已通过实际页面确认为唯一节点）；页面里另外
+// 还有一个用于评论输入框的 `.RichText`（class 带 `Editable-content`），
+// 如果改成不限定范围的裸 `.RichText` 选择器就可能选到评论框。取不到内层
+// 节点时退回外层容器兜底。
+const ARTICLE_CONTENT_SELECTORS = ['.Post-RichTextContainer .RichText', '.Post-RichTextContainer'];
+
+function extractQuestionDetail(
+  document: Document,
+  url: URL,
+): { description: string; media: MediaReference[] } {
+  const node = firstElement(document, QUESTION_DETAIL_SELECTORS);
+  if (!node) return { description: '', media: [] };
+
+  return {
+    description: textWithLineBreaksFromElement(node),
+    media: extractMedia(node, url),
+  };
+}
+
 function extractAnswerRecord(
   answer: HTMLElement,
   document: Document,
@@ -117,10 +170,13 @@ function extractAnswerRecord(
 ): DataRecord {
   const answerUrl = answerUrlFromNode(answer, url) || url.href;
   const contentNode = firstElement(answer, CONTENT_SELECTORS);
+  const questionDetail = extractQuestionDetail(document, url);
 
   return {
     questionId: questionIdFromUrl(answerUrl) || questionIdFromUrl(url.href),
     questionTitle: textOf(document, ['h1.QuestionHeader-title', 'h1[itemprop="name"]']),
+    questionDescription: questionDetail.description,
+    questionMedia: questionDetail.media,
     answerId: answerIdFromUrl(answerUrl),
     answerUrl,
     authorName: textOf(answer, ['.AuthorInfo-name', '[itemprop="author"]']),
@@ -170,5 +226,9 @@ function questionIdFromUrl(url: string): string {
 
 function answerIdFromUrl(url: string): string {
   return /\/answer\/(\d+)/.exec(url)?.[1] ?? '';
+}
+
+function articleIdFromUrl(url: string): string {
+  return /\/p\/(\d+)/.exec(url)?.[1] ?? '';
 }
 

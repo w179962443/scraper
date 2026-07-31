@@ -1,0 +1,437 @@
+- generic [ref=f1e1]:
+  - link "欢迎进入 如何看待广西日报特稿《王的猜想》因王虹获菲尔兹奖被炒到65元一份，再现「洛阳纸贵」的现象？ - 知乎,盲人用户使用操作智能引导，请按快捷键Ctrl+Alt+R；阅读详细操作说明请按快捷键Ctrl+Alt+问号键。":
+    - /url: javascript:void(0)
+  - generic [ref=f1e4]:
+    - banner [ref=f1e6]:
+      - generic [ref=f1e7]:
+        - link "知乎" [ref=f1e8] [cursor=pointer]:
+          - /url: https://www.zhihu.com
+        - generic [ref=f1e13]:
+          - generic [ref=f1e14]:
+            - navigation [ref=f1e15]:
+              - link [ref=f1e16] [cursor=pointer]:
+                - /url: https://www.zhihu.com/signin?next=%2Ffollow
+              - link [ref=f1e18] [cursor=pointer]:
+                - /url: https://www.zhihu.com/signin?next=%2F
+              - link [ref=f1e20] [cursor=pointer]:
+                - /url: https://www.zhihu.com/signin?next=%2Fhot
+              - link [ref=f1e22] [cursor=pointer]:
+                - /url: https://www.zhihu.com/signin?next=%2Fcolumn-square
+              - link [ref=f1e24] [cursor=pointer]:
+                - /url: https://www.zhihu.com/signin?next=%2Fring-feeds
+              - link "AI Works Beta" [ref=f1e27] [cursor=pointer]:
+                - /url: https://www.zhihu.com/project-square
+                - generic [ref=f1e28]:
+                  - text: AI Works
+                  - generic: Beta
+              - link [ref=f1e30] [cursor=pointer]:
+                - /url: https://www.zhihu.com/fiore/h5/vip-web
+            - generic [ref=f1e32]:
+              - search [ref=f1e33]:
+                - generic [ref=f1e37]:
+                  - combobox "搜索" [ref=f1e38]
+                  - button "搜索" [ref=f1e39] [cursor=pointer]
+                - link "直答" [ref=f1e43] [cursor=pointer]:
+                  - /url: https://zhida.zhihu.com/
+              - generic [ref=f1e47]:
+                - generic [ref=f1e48]: 切换模式
+                - button "登录/注册" [ref=f1e51] [cursor=pointer]
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - heading "如何看待广西日报特稿《王的猜想》因王虹获菲尔兹奖被炒到65元一份，再现「洛阳纸贵」的现象？" [level=1]
+                  - generic:
+                    - generic:
+                      - button "关注问题"
+                      - button "写回答"
+                      - generic:
+                        - button
+                    - generic:
+                      - generic:
+                        - button "登录/注册"
+    - main [ref=f1e53]:
+      - generic [ref=f1e55]:
+        - generic [ref=f1e56]:
+          - generic:
+            - generic:
+              - log
+            - generic:
+              - log
+          - generic [ref=f1e58]:
+            - generic [ref=f1e59]:
+              - generic [ref=f1e60]:
+                - generic [ref=f1e62]:
+                  - link "菲尔兹奖" [ref=f1e65] [cursor=pointer]:
+                    - /url: //www.zhihu.com/topic/19842050
+                  - link "广西日报" [ref=f1e69] [cursor=pointer]:
+                    - /url: //www.zhihu.com/topic/20337523
+                  - link "王虹" [ref=f1e73] [cursor=pointer]:
+                    - /url: //www.zhihu.com/topic/1926330480434869789
+                  - link "王的猜想" [ref=f1e77] [cursor=pointer]:
+                    - /url: //www.zhihu.com/topic/2065039739737085880
+                - heading "如何看待广西日报特稿《王的猜想》因王虹获菲尔兹奖被炒到65元一份，再现「洛阳纸贵」的现象？" [level=1] [ref=f1e79]
+                - generic [ref=f1e83]:
+                  - link [ref=f1e86] [cursor=pointer]:
+                    - /url: //www.zhihu.com/org/guan-cha-zhe-wang-31
+                    - img "观察者网" [ref=f1e87]
+                  - generic [ref=f1e88]:
+                    - generic [ref=f1e90]:
+                      - link "观察者网" [ref=f1e92] [cursor=pointer]:
+                        - /url: //www.zhihu.com/org/guan-cha-zhe-wang-31
+                      - link "已认证机构号" [ref=f1e93] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/question/48510028
+                    - generic [ref=f1e95]: ，已认证机构号
+                - generic [ref=f1e101] [cursor=pointer]:
+                  - text: 7月23日，数学家王虹荣获菲尔兹奖，广西日报随后发布特稿《王的猜想》刷屏网络，被大家称赞“好标题，好文章”，标题里一个“王”字，既是王虹的姓氏，更是“…
+                  - button [ref=f1e102]
+              - generic [ref=f1e109]:
+                - generic [ref=f1e111]:
+                  - generic [ref=f1e112]: 关注者
+                  - strong [ref=f1e113]: "476"
+                - generic [ref=f1e115]:
+                  - generic [ref=f1e116]: 被浏览
+                  - strong [ref=f1e117]: 830,281
+            - generic [ref=f1e120]:
+              - generic [ref=f1e121]:
+                - button "关注问题" [ref=f1e122] [cursor=pointer]
+                - button [ref=f1e123] [cursor=pointer]
+              - generic [ref=f1e127]:
+                - button [ref=f1e128] [cursor=pointer]
+                - button [ref=f1e133] [cursor=pointer]
+                - button [ref=f1e138] [cursor=pointer]
+                - button [ref=f1e144] [cursor=pointer]
+                - button "更多" [ref=f1e149] [cursor=pointer]
+        - generic [ref=f1e153]:
+          - generic [ref=f1e157]:
+            - generic [ref=f1e158]:
+              - generic [ref=f1e170]:
+                - generic [ref=f1e171]: 登录后你可以
+                - generic [ref=f1e172]:
+                  - generic [ref=f1e173]: 不限量看优质回答
+                  - generic [ref=f1e177]: 私信答主深度交流
+                  - generic [ref=f1e181]: 精彩内容一键收藏
+              - button "登录" [ref=f1e187] [cursor=pointer]
+            - link "查看全部 187 个回答" [ref=f1e189] [cursor=pointer]:
+              - /url: /question/2065739488693899762
+            - generic [ref=f1e193]:
+              - generic [ref=f1e194]:
+                - generic [ref=f1e195]:
+                  - generic [ref=f1e196]:
+                    - link [ref=f1e199] [cursor=pointer]:
+                      - /url: //www.zhihu.com/people/lu-shi-han-89
+                      - img "卢诗翰" [ref=f1e200]
+                    - generic [ref=f1e201]:
+                      - link "卢诗翰" [ref=f1e205] [cursor=pointer]:
+                        - /url: //www.zhihu.com/people/lu-shi-han-89
+                      - generic [ref=f1e206]: 抖音已入驻，也叫：卢诗翰
+                  - button [ref=f1e209] [cursor=pointer]
+                - link "收录于 · 互联网晚报" [ref=f1e216] [cursor=pointer]:
+                  - /url: https://www.zhihu.com/column/c_155611518
+              - generic [ref=f1e223] [cursor=pointer]:
+                - generic [ref=f1e227]:
+                  - generic:
+                    - paragraph: 我一直说，性别叙事时代，我们媒体工作者如何讲好故事，尤其是左翼叙事，是一个极大的挑战
+                    - paragraph: 很多人不以为然，但这次菲尔兹奖以及围绕王虹的报道，大量媒体的翻车，直接就体现了这个问题。
+                    - paragraph: 从前两天起，我的首页就刷到大量博主吐槽传统媒体对王虹报道的，比如广西姑娘，小镇逆袭，还有人觉得关注科学家卡地亚首饰的都是低认知，甚至浙江宣传那篇“包容王虹”都被拉出来吐槽。
+                    - paragraph: 很多人把原因归结于媒体水平不够，还有的干脆指责我国对女性充满歧视，不愿意夸奖女性。
+                    - paragraph
+                    - paragraph: 这就是典型的，传统左翼道德叙事无法兼容新时代女性叙事
+                    - paragraph
+                    - paragraph: 我国宣传系统长期存在用道德叙事取代绩效叙事的习惯，
+                    - paragraph: 典型案例就是昨天我说的陈景润，你们可以去翻一下陈景润的报道，
+                    - paragraph: 第一个故事，陈景润因为思考太过专注，错过了理发店排队
+                    - paragraph: 第二个故事，陈景润吃馒头配咸菜在图书馆看书，因为过于沉迷错过下班铃声，被关在图书馆里。
+                    - paragraph
+                    - paragraph: 是不是不可思议，这两个故事听起来甚至像在黑陈景润
+                    - paragraph: 数学家的报道不应该聚焦于他解决了什么问题，有什么实际作用吗？
+                    - paragraph: 你这又是错过理发又是被关图书馆，和数学研究有什么逻辑关联？哪来的营销号瞎扯？
+                    - paragraph: 但这是中科院的专栏报道
+                    - figure
+                    - paragraph
+                    - paragraph: 类似的还有焦裕禄，焦裕禄上过哈工大，还参与研制过全国首台新型卷扬机，没想到吧？
+                    - paragraph: 焦裕禄属于高级知识分子，还是兼顾理论和实践的六边形战士。面对兰考恶劣的自然环境，他并没有搞什么人定胜天的路子，他先后抽调了120个干部、老农和技术员，组成一支三结合的“三害”调查队。发大水的时候，别人往回跑，他带着人追着洪水看流向，刮大风的时候，冲进风口查风速。全县84个风口、1600个沙丘，他全摸了一遍，每一步都脚踏实地，最后才提出治理方案。
+                    - paragraph: 但现在你去翻焦裕禄的报道，大量篇幅集中在，病痛中用钢笔顶着肝部继续工作~
+                    - paragraph
+                    - paragraph: 还有李四光那个打了补丁的衣服
+                    - paragraph
+                    - paragraph: 衣服打补丁非常感人，但谁能说明一下，衣服打补丁，和地质工作，有什么逻辑上的联系？
+                    - paragraph: 这还不是个例，你去搜一下就会发现，很多科学家院士的报道，都有衣服打补丁的描述，且往往占据大量篇幅，很多甚至是在标题上强调。其频率之高甚至会让人怀疑，衣服打补丁对科研工作是不是有神秘加成。
+                    - paragraph
+                    - paragraph: 事实就是，在过去几十年里，我国媒体都习惯用道德叙事取代绩效叙事
+                    - paragraph: 陈景润的哥德巴赫猜想非常抽象，记者写起来费劲，大众听起来也麻烦，当年大部分人对数学的理解仅限于勾股定理，能解一元二次方程就属于学霸，偶数素数这些概念更是天方夜谭，你要正正经经科普什么是哥德巴赫猜想，可能两小时也就热身。所以当时的媒体工作者选择了另一个思路，
+                    - paragraph: ——陈景润是一个思考起来忘我到走路都会撞电线杆的人
+                    - paragraph
+                    - paragraph: 你说这个大众就理解多了，走路会撞电线杆，那他思考肯定非常专注，且必定对数学无比纯粹，这样一个无比专注纯粹的人都费劲证明的题目，什么难度还用说吗？所以哥德巴赫猜想了不起啊。
+                    - paragraph: 错过理发和被关图书馆看起来和数学没有任何关系，但实际上，这是当时大众最容易理解的宣传路径。
+                    - paragraph
+                    - paragraph: 焦裕禄也同理，按理说，一个干部贡献，那肯定是拉GDP数据，增长率数据，各种环比数据满天飞的，这就是绩效思路，拿数据说话，但这是今天。
+                    - paragraph: 当时而言，大部分人甚至无法理解GPD这个概念，对基层工作的理解也有一定门槛，那怎么办呢？
+                    - paragraph: ——那就写他在极致病痛中，用钢笔顶着肝部继续工作。
+                    - paragraph
+                    - paragraph: 你一说这个，大家就也懂了，一个用钢笔顶着肝部，克服病痛也要工作的干部，那是绝对的好干部，
+                    - paragraph: 这样的好干部做出来的工作，肯定顶呱呱啊。
+                    - paragraph
+                    - paragraph: 李四光的理论对发现大庆油田贡献巨大，但你这又是地壳构造论又是版块运动学，大部分人连地壳是什么都没搞明白，怎么宣传呢？
+                    - paragraph: ——那就写他衣服破了打补丁
+                    - paragraph
+                    - paragraph: 大众虽然不懂地壳构造学那一套，但你一个院士，衣服破了还打补丁，那肯定是艰苦奋斗的好院士，一个艰苦奋斗好院士提出来的理论，那必然也是无可置疑的好理论，直接赞同就得了。
+                    - paragraph
+                    - paragraph: 这就是道德叙事，
+                    - paragraph: 很多科学工作者的工作成绩，从绩效角度讲有一定门槛，
+                    - paragraph: 但衣服上的补丁，你不用说大众都能理解。
+                    - paragraph
+                    - paragraph: 一个打补丁的院士，他的工作一定是好的
+                    - paragraph: 一个艰苦作风的干部，他的决定一定是对的
+                    - paragraph: 崇祯有大量离谱操作，但只要最后一死，那就是皇帝的本意是好的，都是东林党拖后腿。
+                    - paragraph: 在中国大众的朴素认知中，道德标准几乎直接挂钩贡献成就。
+                    - paragraph
+                    - paragraph: 所以在中国语境下，怎么描述一个劳动能手
+                    - paragraph: 你要说每小时完成多少件，领先同行多少百分比那都是外行
+                    - paragraph: 真正的答案是
+                    - paragraph: 他孩子发39度的高烧，他都不回家也要继续工作，
+                    - paragraph: 老一辈一听这个就知道，这水平肯定不得了。
+                    - paragraph
+                    - paragraph: 极致，忘我，奉献一切
+                    - paragraph: 什么大国工匠拿几百块工资，住60平宿舍，都是这个思路的延伸。
+                    - paragraph: 我的整个生命和全部精力，都献给了世界上最壮丽的事业——为人类的解放而斗争
+                    - paragraph: 你越能证明你为工作付出了一切，奉献了一切，大众眼里你水平越高。
+                    - paragraph
+                    - paragraph: 这个宣传思路不能说错，甚至在特定年代有其意义
+                    - paragraph: 因为他将新时代的发展成果用传统大众最容易理解的方式进行了传播，
+                    - paragraph: 无数人的学术报道启蒙都是来自这里，七岁小孩都能听懂的宣传思路。
+                    - paragraph
+                    - paragraph: 但到了2026年，这套思路就出现问题了
+                    - paragraph: 首先是当前大众的教育水平，直接说绩效已经没有门槛，GDP多少，发展率多少，大众都能听懂。
+                    - paragraph: 其次就是路径依赖，当年媒体是为了便于大众理解，才往道德叙事那套靠，但现在很多媒体，可能是因为文理分科，也可能是因为路径依赖，大众明明已经三菜一汤了，他还在那馒头咸菜，颇有一种没苦硬吃的既视感。
+                    - paragraph
+                    - paragraph: 直接结果，就是这两年AI互联网报道的全面崩塌。
+                    - paragraph: 中美两国这几年在AI互联网领域可以说是皇城PK，日韩欧洲也都认可中美在AI这块的绝对领先，
+                    - paragraph: 但时代杂志为美国AI公司做了一堆专题和封面，你见过多少国内媒体的AI报道？创业者采访？所以美国是在和谁竞争，和空气吗？杨植麟的很多报道甚至是马斯克谈到后才被注意到的
+                    - figure
+                    - paragraph
+                    - paragraph: 一个重要原因就是传统媒体那套左翼道德叙事，完全不契合新时代的科技新贵。
+                    - paragraph: 米哈游宿舍创业，身家百亿，还是文化出海，但因为是游戏娱乐行业，和艰苦奋斗的画风有点冲突
+                    - paragraph: deepseek搅弄硅谷无数风云，因为量化原因，也没法往道德完人那套去
+                    - paragraph: kimi成绩斐然，结果又是玩摇滚乐队，又是庆功宴摆夜店开，也没法套模版。
+                    - paragraph: 包括这次的邓煜，你又是动漫又是二次元，传统媒体想把你往馒头咸菜那个模版套都不可能，所以基本一笔带过
+                    - paragraph: 还有什么韭菜之王孙割，曼哈顿超人李新野
+                    - paragraph: 一个个的，都不按套路出牌
+                    - paragraph
+                    - paragraph: 唯一符合模版的是谁呢？韦神
+                    - paragraph: 所以理解了吗？很多人说韦神的热度比王虹高是忽视女性
+                    - paragraph: 错，大错特错
+                    - paragraph: 不是韦神需要媒体，而是媒体需要韦神
+                    - paragraph
+                    - paragraph: 不是媒体去给韦神热度，而是当前时代我国媒体的舒适区，就是韦神这样，吃着馒头开水研究世界难题的人物。是他们拿着模版在找人。
+                    - paragraph: 你换成别的，什么喜欢摇滚的工程师，喜欢动漫的数学家，就懵逼了
+                    - paragraph: 就这一套模版，还是传承几十年的老手艺，短时间内改不过来的，
+                    - paragraph
+                    - paragraph: 前几年为什么没人意识到呢？
+                    - paragraph: 因为当时是以老登小登的代际矛盾表现出来，还记得要不要囤白酒，要不要结婚的争议吗？新生代完全不认
+                    - paragraph: 机灵的人，在那个时候已经敲响警钟了
+                    - paragraph: 但当时很多人把其视为新生代年轻人不懂事
+                    - paragraph: 韦神的特例又给他们一种错觉，这套叙事好像还可以延续
+                    - paragraph
+                    - paragraph: 然后，他们就迎面撞上了今天的女性主义
+                    - paragraph: 当代女性主义尤其重视对利益的维护，且比年轻男性要激进的多，
+                    - paragraph: 你和年轻男性讲艰苦朴素，奉献自我，大家也就一笑而过
+                    - paragraph: 你在年轻女性这边要是敢讲奉献，那是百分之一千被冲
+                    - paragraph: 一个如此优秀的女科学家，你居然要求她艰苦朴素？难道女科学家就不能有更好的生活吗！！！你这是打压女性。
+                    - paragraph: 一个极其强调奉献，一个极度重视收益，属于火星撞地球了
+                    - paragraph
+                    - paragraph: 这也是卡地亚歧视论的由来，不关注科学家成果，就关注其外表，属于过去的常规流程。
+                    - paragraph: 院士衣服打补丁代表你艰苦朴素，你艰苦朴素代表你是好人，你是好人代表你的成绩无可置疑。所以报道院士不是围绕成果，而是围绕衣服补丁。
+                    - paragraph
+                    - paragraph: 这不是打压也不是歧视，而是左翼叙事下，夸人就是这个夸法
+                    - paragraph: 不要说什么媒体不夸人，或者谁家夸人是这个夸法
+                    - paragraph: 我可以非常明确的告诉你，过去几十年，左翼叙事下，夸奖一个人就是这个思路
+                    - paragraph: 一般人劳动要回报，而他付出一切，却不要任何回报，辛苦几十年住6平宿舍，穿补丁衣服
+                    - paragraph: 这证明什么，这证明他脱离了低级趣味，把自己的整个生命和全部精力，都献给了世界上最壮丽的事业
+                    - paragraph: 你能做到吗？不能吧，所以你是普通人，他是圣徒，理解这个逻辑了吗？
+                    - paragraph: 结果这次遇到一个卡地亚，大脑干烧了，属于本意是好的，执行起来没法看
+                    - paragraph
+                    - paragraph: 实际上真注意这块的人，在看到脱口秀女演员嘲笑保尔柯察金的时候，就要警惕了
+                    - paragraph: 很多人把这个视为奇葩个例，但在我看来，能上脱口秀舞台，已经意味着社会思潮的一定转向。
+                    - paragraph: 新生代女性大量不认可保尔柯察金的叙事，辛苦付出那么多年没有回报，还得和工人一块修铁路劳动，这不是歧视是什么？
+                    - paragraph
+                    - paragraph: 也就是大国工匠挤6平宿舍，顶级院士衣服补丁这种活，已经完全不适应新生代年轻人
+                    - paragraph: 大家难以接受付出和收益不成比例，把科学家一个劲的往贫困户描述更是令人错愕
+                    - paragraph: 矛盾在年轻男性这边时，你还可以掏出没有责任心这个挡箭牌
+                    - paragraph: 但聚焦在女性学者身上时，叙事层面的冲突就更明显了。
+                    - paragraph: 强调奉献的那套叙事甚至连场面上都走不下去了
+                    - paragraph
+                    - paragraph
+                - button [ref=f1e228]
+                - generic [ref=f1e232]:
+                  - generic [ref=f1e233]:
+                    - button "赞同 3770" [ref=f1e235]
+                    - button "反对" [ref=f1e239]
+                  - button [ref=f1e243]
+                  - button "收藏" [ref=f1e247]: "1051"
+                  - button "喜欢" [ref=f1e251]: "575"
+                  - button [ref=f1e257]
+            - link "查看全部 187 个回答" [ref=f1e262] [cursor=pointer]:
+              - /url: /question/2065739488693899762
+          - generic [ref=f1e263]:
+            - generic "边栏锚点"
+            - generic [ref=f1e264]:
+              - link "QR Code of Downloading Zhihu App 下载知乎客户端 与世界分享知识、经验和见解" [ref=f1e266] [cursor=pointer]:
+                - /url: https://s.zhihu.com/BDXoI
+                - generic [ref=f1e267]:
+                  - img "QR Code of Downloading Zhihu App" [ref=f1e268]
+                  - generic [ref=f1e269]:
+                    - generic [ref=f1e270]: 下载知乎客户端
+                    - generic [ref=f1e271]: 与世界分享知识、经验和见解
+              - generic [ref=f1e272]:
+                - generic [ref=f1e273]:
+                  - generic [ref=f1e274]:
+                    - generic [ref=f1e277]: 大家都在搜
+                    - button "换一换" [ref=f1e278] [cursor=pointer]
+                  - generic [ref=f1e281]:
+                    - generic [ref=f1e282] [cursor=pointer]:
+                      - link "美通缉重犯在华东师范大学任职 412 万" [ref=f1e284]:
+                        - /url: /search?q=%E7%BE%8E%E9%80%9A%E7%BC%89%E9%87%8D%E7%8A%AF%E5%9C%A8%E5%8D%8E%E4%B8%9C%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6%E4%BB%BB%E8%81%8C&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                        - generic "美通缉重犯在华东师范大学任职" [ref=f1e285]
+                        - generic [ref=f1e286]: 412 万
+                      - generic [ref=f1e287]: 热
+                    - generic [ref=f1e288] [cursor=pointer]:
+                      - link "上海 6 岁女孩基因编辑试验后死亡 339 万" [ref=f1e290]:
+                        - /url: /search?q=%E4%B8%8A%E6%B5%B7+6+%E5%B2%81%E5%A5%B3%E5%AD%A9%E5%9F%BA%E5%9B%A0%E7%BC%96%E8%BE%91%E8%AF%95%E9%AA%8C%E5%90%8E%E6%AD%BB%E4%BA%A1&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                        - generic "上海 6 岁女孩基因编辑试验后死亡" [ref=f1e291]
+                        - generic [ref=f1e292]: 339 万
+                      - generic [ref=f1e293]: 热
+                    - generic [ref=f1e294] [cursor=pointer]:
+                      - link "小米澎程技术发布会 334 万" [ref=f1e296]:
+                        - /url: /search?q=%E5%B0%8F%E7%B1%B3%E6%BE%8E%E7%A8%8B%E6%8A%80%E6%9C%AF%E5%8F%91%E5%B8%83%E4%BC%9A&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                        - generic "小米澎程技术发布会" [ref=f1e297]
+                        - generic [ref=f1e298]: 334 万
+                      - generic [ref=f1e299]: 热
+                    - link "天价退票费全额退了 330 万" [ref=f1e302] [cursor=pointer]:
+                      - /url: /search?q=%E5%A4%A9%E4%BB%B7%E9%80%80%E7%A5%A8%E8%B4%B9%E5%85%A8%E9%A2%9D%E9%80%80%E4%BA%86&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "天价退票费全额退了" [ref=f1e303]
+                      - generic [ref=f1e304]: 330 万
+                    - generic [ref=f1e305] [cursor=pointer]:
+                      - link "人生选择模拟器 325 万" [ref=f1e307]:
+                        - /url: https://event.zhihu.com/renshengxuanze/
+                        - generic "人生选择模拟器" [ref=f1e308]
+                        - generic [ref=f1e309]: 325 万
+                      - generic [ref=f1e310]: 活动
+                    - link "343 斤博主良子峨眉山徒步晕倒 320 万" [ref=f1e313] [cursor=pointer]:
+                      - /url: /search?q=343+%E6%96%A4%E5%8D%9A%E4%B8%BB%E8%89%AF%E5%AD%90%E5%B3%A8%E7%9C%89%E5%B1%B1%E5%BE%92%E6%AD%A5%E6%99%95%E5%80%92&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "343 斤博主良子峨眉山徒步晕倒" [ref=f1e314]
+                      - generic [ref=f1e315]: 320 万
+                    - link "东野圭吾去世 317 万" [ref=f1e318] [cursor=pointer]:
+                      - /url: /search?q=%E4%B8%9C%E9%87%8E%E5%9C%AD%E5%90%BE%E5%8E%BB%E4%B8%96&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "东野圭吾去世" [ref=f1e319]
+                      - generic [ref=f1e320]: 317 万
+                    - link "韩国股市今年第九次熔断 316 万" [ref=f1e323] [cursor=pointer]:
+                      - /url: /search?q=%E9%9F%A9%E5%9B%BD%E8%82%A1%E5%B8%82%E4%BB%8A%E5%B9%B4%E7%AC%AC%E4%B9%9D%E6%AC%A1%E7%86%94%E6%96%AD&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "韩国股市今年第九次熔断" [ref=f1e324]
+                      - generic [ref=f1e325]: 316 万
+                    - link "柯洁击败党毅飞夺冠 273 万" [ref=f1e328] [cursor=pointer]:
+                      - /url: /search?q=%E6%9F%AF%E6%B4%81%E5%87%BB%E8%B4%A5%E5%85%9A%E6%AF%85%E9%A3%9E%E5%A4%BA%E5%86%A0&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "柯洁击败党毅飞夺冠" [ref=f1e329]
+                      - generic [ref=f1e330]: 273 万
+                    - link "粉笔网炒股亏损5600 万 261 万" [ref=f1e333] [cursor=pointer]:
+                      - /url: /search?q=%E7%B2%89%E7%AC%94%E7%BD%91%E7%82%92%E8%82%A1%E4%BA%8F%E6%8D%9F5600+%E4%B8%87&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "粉笔网炒股亏损5600 万" [ref=f1e334]
+                      - generic [ref=f1e335]: 261 万
+                - contentinfo [ref=f1e336]:
+                  - generic [ref=f1e337]:
+                    - generic [ref=f1e338]: 帮助中心
+                    - generic [ref=f1e342]:
+                      - generic [ref=f1e343]: 服务热线：400-919-0001
+                      - link "帮助与客服" [ref=f1e344] [cursor=pointer]:
+                        - /url: /help-center
+                      - link "联系我们" [ref=f1e345] [cursor=pointer]:
+                        - /url: /contact
+                      - button "更多" [ref=f1e346] [cursor=pointer]
+                  - generic [ref=f1e347]:
+                    - generic [ref=f1e348]: 举报中心
+                    - generic [ref=f1e352]:
+                      - generic [ref=f1e353]: 违法和不良信息举报：010-82716601
+                      - link "我的举报" [ref=f1e354] [cursor=pointer]:
+                        - /url: /community?source=zhihu_default
+                      - button "更多" [ref=f1e355] [cursor=pointer]
+                  - generic [ref=f1e356]:
+                    - generic [ref=f1e357]: 关于知乎
+                    - generic [ref=f1e361]:
+                      - link "知乎个人信息保护指引" [ref=f1e362] [cursor=pointer]:
+                        - /url: /term/privacy
+                      - link "知乎协议" [ref=f1e363] [cursor=pointer]:
+                        - /url: /term/zhihu-terms
+                      - link "下载知乎" [ref=f1e364] [cursor=pointer]:
+                        - /url: https://www.zhihu.com/app/
+                      - link "Investor Relations" [ref=f1e365] [cursor=pointer]:
+                        - /url: https://ir.zhihu.com
+                      - button "网站资质信息" [ref=f1e366] [cursor=pointer]
+                      - button "更多" [ref=f1e367] [cursor=pointer]
+                  - listitem [ref=f1e368]
+                  - generic [ref=f1e369]:
+                    - link "京ICP证110745号" [ref=f1e370] [cursor=pointer]:
+                      - /url: https://tsm.miit.gov.cn/dxxzsp/
+                    - text: ·
+                    - link "京ICP备13052560号-1" [ref=f1e371] [cursor=pointer]:
+                      - /url: https://beian.miit.gov.cn/
+                    - text: ·
+                    - link "京公网安备 11010802020088 号" [ref=f1e372] [cursor=pointer]:
+                      - /url: http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802020088
+                    - text: ·
+                    - link "京网文[2025]0422-132 号" [ref=f1e373] [cursor=pointer]:
+                      - /url: https://www.zhihu.com/certificates
+                    - text: ·
+                    - link "药品医疗器械网络信息服务备案（京）网药械信息备字（2022）第00334号" [ref=f1e374] [cursor=pointer]:
+                      - /url: https://picx.zhimg.com/80/v2-7475facab3f2d2eda6faddaca4901d20_720w.png
+                  - img "本站提供适老化无障碍服务" [ref=f1e376]
+    - complementary:
+      - button "回到顶部" [ref=f1e377] [cursor=pointer]
+  - generic [active] [ref=f1e382]:
+    - generic [ref=f1e385]:
+      - generic [ref=f1e386]: 登录知乎，问答干货一键收藏
+      - generic [ref=f1e400]:
+        - generic [ref=f1e401]:
+          - generic [ref=f1e402]:
+            - generic [ref=f1e403]:
+              - generic [ref=f1e404]: 打开知乎App
+              - generic [ref=f1e405]: 在「我的页」右上角打开扫一扫
+              - generic [ref=f1e406]: 其他扫码方式：微信
+            - generic [ref=f1e411]:
+              - button "下载知乎App" [ref=f1e413] [cursor=pointer]
+              - button "无障碍模式" [ref=f1e415] [cursor=pointer]
+          - generic [ref=f1e417]:
+            - generic [ref=f1e419]:
+              - generic [ref=f1e420]:
+                - generic [ref=f1e421]:
+                  - button "验证码登录" [ref=f1e422] [cursor=pointer]
+                  - button "密码登录" [ref=f1e423] [cursor=pointer]
+                  - link "开通机构号" [ref=f1e424] [cursor=pointer]:
+                    - /url: /org/signup
+                - textbox [ref=f1e428]:
+                  - /placeholder: 手机号
+                - generic [ref=f1e429]:
+                  - textbox [ref=f1e432]:
+                    - /placeholder: 输入 6 位短信验证码
+                  - button "获取短信验证码" [ref=f1e433] [cursor=pointer]
+                - generic [ref=f1e434]:
+                  - button
+                  - button "忘记密码" [ref=f1e435] [cursor=pointer]
+                - button "登录/注册" [ref=f1e437] [cursor=pointer]
+              - generic:
+                - log
+            - generic [ref=f1e438]: 其他方式登录
+            - generic [ref=f1e443]:
+              - button [ref=f1e444] [cursor=pointer]
+              - button [ref=f1e447] [cursor=pointer]
+              - button [ref=f1e450] [cursor=pointer]
+            - generic [ref=f1e453]:
+              - text: 未注册手机验证后自动登录，注册即代表同意
+              - link "《知乎协议》" [ref=f1e454] [cursor=pointer]:
+                - /url: https://www.zhihu.com/term/zhihu-terms
+              - link "《隐私保护指引》" [ref=f1e455] [cursor=pointer]:
+                - /url: https://www.zhihu.com/term/privacy
+        - generic:
+          - paragraph: 扫码下载知乎 App
+          - button "关闭二维码"
+    - button "关闭" [ref=f1e456] [cursor=pointer]

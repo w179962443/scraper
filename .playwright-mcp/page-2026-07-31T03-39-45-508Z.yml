@@ -1,0 +1,292 @@
+- generic [ref=f9e1]:
+  - link "欢迎进入 2018高考，看大学生进入社会前的数据，会发现隐藏的问题 - 知乎,盲人用户使用操作智能引导，请按快捷键Ctrl+Alt+R；阅读详细操作说明请按快捷键Ctrl+Alt+问号键。":
+    - /url: javascript:void(0)
+  - generic [ref=f9e4]:
+    - banner [ref=f9e6]:
+      - generic [ref=f9e7]:
+        - link "知乎" [ref=f9e8] [cursor=pointer]:
+          - /url: https://www.zhihu.com
+        - generic [ref=f9e13]:
+          - generic [ref=f9e14]:
+            - navigation [ref=f9e15]:
+              - link [ref=f9e16] [cursor=pointer]:
+                - /url: https://www.zhihu.com/follow
+              - link [ref=f9e18] [cursor=pointer]:
+                - /url: https://www.zhihu.com/
+              - link [ref=f9e20] [cursor=pointer]:
+                - /url: https://www.zhihu.com/hot
+              - link [ref=f9e22] [cursor=pointer]:
+                - /url: https://www.zhihu.com/column-square
+              - link [ref=f9e24] [cursor=pointer]:
+                - /url: https://www.zhihu.com/ring-feeds
+              - link "AI Works Beta" [ref=f9e27] [cursor=pointer]:
+                - /url: https://www.zhihu.com/project-square
+                - generic [ref=f9e28]:
+                  - text: AI Works
+                  - generic: Beta
+              - link [ref=f9e30] [cursor=pointer]:
+                - /url: https://www.zhihu.com/fiore/h5/vip-web
+            - search [ref=f9e33]:
+              - generic [ref=f9e37]:
+                - combobox "搜索" [ref=f9e38]
+                - button "搜索" [ref=f9e39] [cursor=pointer]
+              - link "直答" [ref=f9e43] [cursor=pointer]:
+                - /url: https://zhida.zhihu.com/
+              - button "创作" [ref=f9e49] [cursor=pointer]
+            - generic [ref=f9e52]:
+              - button "通知" [ref=f9e54] [cursor=pointer]:
+                - generic [ref=f9e60]: 消息
+              - button "66条私信" [ref=f9e63] [cursor=pointer]:
+                - generic [ref=f9e64]: "66"
+                - generic [ref=f9e68]: 私信
+              - link "创作中心" [ref=f9e70] [cursor=pointer]:
+                - /url: https://www.zhihu.com/creator
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: 2018高考，看大学生进入社会前的数据，会发现隐藏的问题
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic: 首发于
+                              - link "高考志愿指南":
+                                - /url: //www.zhihu.com/column/gkzy100
+                          - generic:
+                            - generic:
+                              - button
+        - button [ref=f9e78] [cursor=pointer]:
+          - img "点击打开逆袭的字数的主页" [ref=f9e79]
+    - main [ref=f9e83]:
+      - generic [ref=f9e84]:
+        - generic [ref=f9e85]:
+          - generic [ref=f9e87]:
+            - img "2018高考，看大学生进入社会前的数据，会发现隐藏的问题" [ref=f9e91]
+            - article [ref=f9e92]:
+              - generic [ref=f9e93]:
+                - heading "2018高考，看大学生进入社会前的数据，会发现隐藏的问题" [level=1] [ref=f9e94]
+                - generic [ref=f9e95]:
+                  - generic [ref=f9e97]:
+                    - link [ref=f9e100] [cursor=pointer]:
+                      - /url: //www.zhihu.com/people/lmsgk
+                      - img "老满说高考" [ref=f9e101]
+                    - generic [ref=f9e102]:
+                      - generic [ref=f9e104]:
+                        - link "老满说高考" [ref=f9e106] [cursor=pointer]:
+                          - /url: //www.zhihu.com/people/lmsgk
+                        - link "高等教育行业 经营者" [ref=f9e107] [cursor=pointer]:
+                          - /url: https://www.zhihu.com/question/48510028
+                      - generic [ref=f9e109]: 高等教育行业 经营者
+                  - button [ref=f9e112] [cursor=pointer]
+                - link "收录于 · 高考志愿指南" [ref=f9e118] [cursor=pointer]:
+                  - /url: https://www.zhihu.com/column/gkzy100
+                - generic [ref=f9e125]: 10 人赞同了该文章
+              - generic [ref=f9e134]:
+                - paragraph
+                - figure [ref=f9e135]
+                - paragraph [ref=f9e138]
+                - paragraph [ref=f9e139]
+                - paragraph [ref=f9e140]: 近日，教育部部长陈宝生表示，中国教育“玩命的中学、快乐的大学”的现象应该扭转。面对这种现象，中国的学生需要回归常识，也就是学生要刻苦读书学习。这不得不让我们深思，高考作为大部分人生中最重要的抉择，但家长和考生并没有思考清楚，为什么要上大学？上大学是为了什么？
+                - paragraph [ref=f9e141]: 说到高考就不得不说高考志愿，而高考志愿决定了上什么样的大学和学什么样的专业。都知道高考是努力得来的，而高考志愿是选择出来的。是选择重要还是努力重要？两者都很重要，如果非要选择一个，大多数会认为是选择重要。
+                - paragraph [ref=f9e142]
+                - paragraph [ref=f9e143]
+                - figure [ref=f9e144]
+                - paragraph [ref=f9e147]
+                - paragraph [ref=f9e148]
+                - paragraph [ref=f9e149]:
+                  - text: 可以说高考志愿填报愁坏了各位家长和考生，再加上今年一些省份考生人数上升、批次合并，新高考改革等因素，让家长和考生在
+                  - link "志愿填报" [ref=f9e151] [cursor=pointer]:
+                    - /url: https://zhida.zhihu.com/search?content_id=7647869&content_type=Article&match_order=2&q=%E5%BF%97%E6%84%BF%E5%A1%AB%E6%8A%A5&zhida_source=entity
+                  - text: 上无从下手。每到志愿填报季节，都会接到大量的家长考生的咨询，最多的一个问题就是我要选什么专业？
+                - paragraph [ref=f9e154]: 说到选择什么专业，相信每个人都会有非常精彩的答案。专业在一定的程度上决定了未来的发展方向，但大学的专业满意度并不是很高，40%的在校大学生勉强能够接受，25%的在校大学生基本认同，而有35%的在校大学生的态度却是很不满意。接下来看一下具体的在校大学生，进入社会前的数据：
+                - paragraph [ref=f9e155]
+                - paragraph [ref=f9e156]
+                - figure [ref=f9e157]
+                - paragraph [ref=f9e160]
+                - paragraph [ref=f9e161]
+                - paragraph [ref=f9e162]: 65%的大学生在毕业3年后选择与专业不相关的职业，也就成了学无所有的专业。只有10%的学生是从事了专业相关的职业，剩下的25%是衍生行业的职业，也就是说在高考志愿选择专业上，绝大多数人是失败的。
+                - paragraph [ref=f9e163]: 在校大学生的退学率却是提高的，从2013年的2.6%到2016年的3.8%。退学的原因有很多，但在一定的程度上，有一部分的原因是在校大学生并不是很满意所在的大学或是专业所造成的。
+                - paragraph [ref=f9e164]
+                - paragraph [ref=f9e165]
+                - figure [ref=f9e166]
+                - paragraph [ref=f9e169]
+                - paragraph [ref=f9e170]
+                - paragraph [ref=f9e171]: 高考志愿填报，近乎100%的家长和考生都有一种低分高就的想法，但在现实生活中，并不是这样的，有近一半的家长和考生是却是相反的一种状态——高分低就。也就是说孩子高考考了那么高的分数，并没有发挥出它的价值，相反是浪费了自己的高考分数。
+                - paragraph [ref=f9e172]: 好大学和好专业，并没有确定的答案，要仔细梳理全家的资源优势，尽早想清楚未来的就业打算，从地域、家庭等方面综合考虑，不要光图名气。大学生、甚至名校大学生，如今都不是稀罕物，名气的用处越来越小，符合自身需求、实用才是关键。
+                - paragraph [ref=f9e173]
+                - paragraph [ref=f9e174]
+                - figure [ref=f9e175]
+                - paragraph
+              - generic [ref=f9e179]:
+                - link "高考志愿指南" [ref=f9e180] [cursor=pointer]:
+                  - /url: https://zhuanlan.zhihu.com/gkzy100
+                  - text: 所属专栏 · 2022-10-08 13:24 更新
+                - generic [ref=f9e181]:
+                  - generic [ref=f9e182]:
+                    - link "高考志愿指南" [ref=f9e183] [cursor=pointer]:
+                      - /url: https://zhuanlan.zhihu.com/gkzy100
+                      - generic [ref=f9e184]:
+                        - generic [ref=f9e185]: 高考志愿指南
+                        - generic [ref=f9e186]:
+                          - generic [ref=f9e187]: 老满说高考
+                          - generic [ref=f9e189]: 高等教育行业 经营者
+                        - generic [ref=f9e190]: 740 篇内容 · 6132 赞同
+                    - button "订阅" [ref=f9e191] [cursor=pointer]
+                  - link "高考志愿指南" [ref=f9e192] [cursor=pointer]:
+                    - /url: https://zhuanlan.zhihu.com/gkzy100
+                    - generic [ref=f9e193]:
+                      - generic [ref=f9e194]: 最热内容 ·
+                      - generic [ref=f9e195]: 新高考等级赋分制，差距有点大，提前看，做好准备
+              - button "发布于 2018-06-29 11:25" [ref=f9e196]
+              - generic [ref=f9e198]:
+                - link "教育" [ref=f9e201] [cursor=pointer]:
+                  - /url: //www.zhihu.com/topic/19553176
+                - link "大学生" [ref=f9e205] [cursor=pointer]:
+                  - /url: //www.zhihu.com/topic/19555480
+                - link "高考" [ref=f9e209] [cursor=pointer]:
+                  - /url: //www.zhihu.com/topic/19567664
+              - generic [ref=f9e214]:
+                - generic [ref=f9e215]:
+                  - button "赞同 10" [ref=f9e217] [cursor=pointer]
+                  - button "反对" [ref=f9e221] [cursor=pointer]
+                - button [ref=f9e225] [cursor=pointer]
+                - button "收藏" [ref=f9e229] [cursor=pointer]: "14"
+                - button "喜欢" [ref=f9e233] [cursor=pointer]
+                - button [ref=f9e239] [cursor=pointer]
+                - button [ref=f9e243] [cursor=pointer]
+                - button [ref=f9e249] [cursor=pointer]
+                - button [ref=f9e257] [cursor=pointer]
+            - generic [ref=f9e263]:
+              - generic [ref=f9e272]:
+                - generic: 理性发言，友善互动
+                - textbox [active] [ref=f9e274]
+              - generic [ref=f9e278]: 还没有评论，发表第一个评论吧
+          - generic [ref=f9e371]:
+            - generic "边栏锚点"
+            - generic [ref=f9e372]:
+              - complementary "关于作者" [ref=f9e373]:
+                - generic [ref=f9e377]:
+                  - link [ref=f9e380] [cursor=pointer]:
+                    - /url: //www.zhihu.com/people/lmsgk
+                    - img "老满说高考" [ref=f9e381]
+                  - generic [ref=f9e382]:
+                    - link "老满说高考" [ref=f9e385] [cursor=pointer]:
+                      - /url: //www.zhihu.com/people/lmsgk
+                    - generic [ref=f9e386]: 知名高考志愿规划师，十余年指导经验，有事请走“付费咨询”
+                - generic [ref=f9e389]:
+                  - link [ref=f9e390] [cursor=pointer]:
+                    - /url: https://zhuanlan.zhihu.com/p/96956163
+                  - generic [ref=f9e396]: 高等教育行业 经营者
+                - generic [ref=f9e397]:
+                  - generic [ref=f9e399]:
+                    - link "回答 304" [ref=f9e400] [cursor=pointer]:
+                      - /url: //www.zhihu.com/people/lmsgk/answers
+                      - generic [ref=f9e401]:
+                        - generic [ref=f9e402]: 回答
+                        - strong [ref=f9e403]: "304"
+                    - link "文章 1,276" [ref=f9e404] [cursor=pointer]:
+                      - /url: //www.zhihu.com/people/lmsgk/posts
+                      - generic [ref=f9e405]:
+                        - generic [ref=f9e406]: 文章
+                        - strong [ref=f9e407]: 1,276
+                    - link "关注者 22,636" [ref=f9e408] [cursor=pointer]:
+                      - /url: //www.zhihu.com/people/lmsgk/followers
+                      - generic [ref=f9e409]:
+                        - generic [ref=f9e410]: 关注者
+                        - strong [ref=f9e411]: 22,636
+                  - generic [ref=f9e412]:
+                    - button [ref=f9e413] [cursor=pointer]
+                    - button [ref=f9e417] [cursor=pointer]
+              - generic [ref=f9e422]:
+                - generic [ref=f9e423]:
+                  - generic [ref=f9e426]: 大家都在搜
+                  - button "换一换" [ref=f9e427] [cursor=pointer]
+                - generic [ref=f9e430]:
+                  - generic [ref=f9e431] [cursor=pointer]:
+                    - link "美通缉重犯在华东师范大学任职 413 万" [ref=f9e433]:
+                      - /url: https://www.zhihu.com/search?q=%E7%BE%8E%E9%80%9A%E7%BC%89%E9%87%8D%E7%8A%AF%E5%9C%A8%E5%8D%8E%E4%B8%9C%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6%E4%BB%BB%E8%81%8C&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "美通缉重犯在华东师范大学任职" [ref=f9e434]
+                      - generic [ref=f9e435]: 413 万
+                    - generic [ref=f9e436]: 热
+                  - generic [ref=f9e437] [cursor=pointer]:
+                    - link "上海 6 岁女孩基因编辑试验后死亡 341 万" [ref=f9e439]:
+                      - /url: https://www.zhihu.com/search?q=%E4%B8%8A%E6%B5%B7+6+%E5%B2%81%E5%A5%B3%E5%AD%A9%E5%9F%BA%E5%9B%A0%E7%BC%96%E8%BE%91%E8%AF%95%E9%AA%8C%E5%90%8E%E6%AD%BB%E4%BA%A1&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "上海 6 岁女孩基因编辑试验后死亡" [ref=f9e440]
+                      - generic [ref=f9e441]: 341 万
+                    - generic [ref=f9e442]: 热
+                  - generic [ref=f9e443] [cursor=pointer]:
+                    - link "小米澎程技术发布会 337 万" [ref=f9e445]:
+                      - /url: https://www.zhihu.com/search?q=%E5%B0%8F%E7%B1%B3%E6%BE%8E%E7%A8%8B%E6%8A%80%E6%9C%AF%E5%8F%91%E5%B8%83%E4%BC%9A&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "小米澎程技术发布会" [ref=f9e446]
+                      - generic [ref=f9e447]: 337 万
+                    - generic [ref=f9e448]: 热
+                  - link "天价退票费全额退了 335 万" [ref=f9e451] [cursor=pointer]:
+                    - /url: https://www.zhihu.com/search?q=%E5%A4%A9%E4%BB%B7%E9%80%80%E7%A5%A8%E8%B4%B9%E5%85%A8%E9%A2%9D%E9%80%80%E4%BA%86&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                    - generic "天价退票费全额退了" [ref=f9e452]
+                    - generic [ref=f9e453]: 335 万
+                  - generic [ref=f9e454] [cursor=pointer]:
+                    - link "人生选择模拟器 329 万" [ref=f9e456]:
+                      - /url: https://event.zhihu.com/renshengxuanze/
+                      - generic "人生选择模拟器" [ref=f9e457]
+                      - generic [ref=f9e458]: 329 万
+                    - generic [ref=f9e459]: 活动
+                  - link "东野圭吾去世 323 万" [ref=f9e462] [cursor=pointer]:
+                    - /url: https://www.zhihu.com/search?q=%E4%B8%9C%E9%87%8E%E5%9C%AD%E5%90%BE%E5%8E%BB%E4%B8%96&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                    - generic "东野圭吾去世" [ref=f9e463]
+                    - generic [ref=f9e464]: 323 万
+                  - link "343 斤博主良子峨眉山徒步晕倒 320 万" [ref=f9e467] [cursor=pointer]:
+                    - /url: https://www.zhihu.com/search?q=343+%E6%96%A4%E5%8D%9A%E4%B8%BB%E8%89%AF%E5%AD%90%E5%B3%A8%E7%9C%89%E5%B1%B1%E5%BE%92%E6%AD%A5%E6%99%95%E5%80%92&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                    - generic "343 斤博主良子峨眉山徒步晕倒" [ref=f9e468]
+                    - generic [ref=f9e469]: 320 万
+                  - link "韩国股市今年第九次熔断 315 万" [ref=f9e472] [cursor=pointer]:
+                    - /url: https://www.zhihu.com/search?q=%E9%9F%A9%E5%9B%BD%E8%82%A1%E5%B8%82%E4%BB%8A%E5%B9%B4%E7%AC%AC%E4%B9%9D%E6%AC%A1%E7%86%94%E6%96%AD&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                    - generic "韩国股市今年第九次熔断" [ref=f9e473]
+                    - generic [ref=f9e474]: 315 万
+                  - generic [ref=f9e475] [cursor=pointer]:
+                    - link "柯洁击败党毅飞夺冠 282 万" [ref=f9e477]:
+                      - /url: https://www.zhihu.com/search?q=%E6%9F%AF%E6%B4%81%E5%87%BB%E8%B4%A5%E5%85%9A%E6%AF%85%E9%A3%9E%E5%A4%BA%E5%86%A0&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "柯洁击败党毅飞夺冠" [ref=f9e478]
+                      - generic [ref=f9e479]: 282 万
+                    - generic [ref=f9e480]: 热
+                  - generic [ref=f9e481] [cursor=pointer]:
+                    - link "李小璐首度公开与贾乃亮离婚时间 267 万" [ref=f9e483]:
+                      - /url: https://www.zhihu.com/search?q=%E6%9D%8E%E5%B0%8F%E7%92%90%E9%A6%96%E5%BA%A6%E5%85%AC%E5%BC%80%E4%B8%8E%E8%B4%BE%E4%B9%83%E4%BA%AE%E7%A6%BB%E5%A9%9A%E6%97%B6%E9%97%B4&search_source=Trending&utm_content=search_hot&utm_medium=organic&utm_source=zhihu&type=content
+                      - generic "李小璐首度公开与贾乃亮离婚时间" [ref=f9e484]
+                      - generic [ref=f9e485]: 267 万
+                    - generic [ref=f9e486]: 热
+        - complementary "推荐阅读" [ref=f9e488]:
+          - heading "推荐阅读" [level=3] [ref=f9e489]
+          - list [ref=f9e490]:
+            - link "你和同学的差距是如何拉开的？高考后20年的人生，一目了然。 前几天，高考一如既往地刷爆了朋友圈。对于高考是否会改变一个人的命运，不同人有不同的观点，很难下定论。但有一件事则是确定的：高考之后的十几年，不同的选择会带来不同的结果。 本文作… 尽清欢" [ref=f9e491] [cursor=pointer]:
+              - /url: https://zhuanlan.zhihu.com/p/38007100
+              - generic [ref=f9e492]:
+                - heading "你和同学的差距是如何拉开的？高考后20年的人生，一目了然。" [level=1] [ref=f9e493]
+                - paragraph [ref=f9e494]: 前几天，高考一如既往地刷爆了朋友圈。对于高考是否会改变一个人的命运，不同人有不同的观点，很难下定论。但有一件事则是确定的：高考之后的十几年，不同的选择会带来不同的结果。 本文作…
+                - generic [ref=f9e495]: 尽清欢
+            - link "高考结束后该做什么？——了解大学专业 高考结束，该好好玩一玩啦！但是如果你这时也没什么想玩的，不妨花时间了解下各个大学专业， 选择一个合适的专业比高考多拿几十分重要多了。写这篇我压力挺大的，首先这不能给我带来什么收… 罗承成 发表于理科生的碎..." [ref=f9e497] [cursor=pointer]:
+              - /url: https://zhuanlan.zhihu.com/p/68459474
+              - generic [ref=f9e498]:
+                - heading "高考结束后该做什么？——了解大学专业" [level=1] [ref=f9e499]
+                - paragraph [ref=f9e500]: 高考结束，该好好玩一玩啦！但是如果你这时也没什么想玩的，不妨花时间了解下各个大学专业， 选择一个合适的专业比高考多拿几十分重要多了。写这篇我压力挺大的，首先这不能给我带来什么收…
+                - generic [ref=f9e501]:
+                  - generic [ref=f9e502]: 罗承成
+                  - generic [ref=f9e503]: 发表于理科生的碎...
+            - link "就业大数据告诉你，高考志愿选些专业，最有钱途！ 俗话说的好，女怕嫁错郎，男怕入错行，又到了一年一季的高考志愿填报时间，高考志愿的填报很大程度上决定一个人未来从事的行业，甚至工资和发展的天花板。 比如很多专业平均月薪就远高于其… 戴维财经" [ref=f9e504] [cursor=pointer]:
+              - /url: https://zhuanlan.zhihu.com/p/163595176
+              - generic [ref=f9e505]:
+                - heading "就业大数据告诉你，高考志愿选些专业，最有钱途！" [level=1] [ref=f9e506]
+                - paragraph [ref=f9e507]: 俗话说的好，女怕嫁错郎，男怕入错行，又到了一年一季的高考志愿填报时间，高考志愿的填报很大程度上决定一个人未来从事的行业，甚至工资和发展的天花板。 比如很多专业平均月薪就远高于其…
+                - generic [ref=f9e508]: 戴维财经
+            - link "高考选专业，你从第一步就错了 高考选专业，你从第一步就错了 伯乐海星" [ref=f9e510] [cursor=pointer]:
+              - /url: https://zhuanlan.zhihu.com/p/2050720892804657495
+              - generic [ref=f9e511]:
+                - img "高考选专业，你从第一步就错了" [ref=f9e512]
+                - heading "高考选专业，你从第一步就错了" [level=1] [ref=f9e513]
+                - generic [ref=f9e514]: 伯乐海星
+            - button [ref=f9e516] [cursor=pointer]
+    - complementary:
+      - button "回到顶部" [ref=f9e519] [cursor=pointer]
+  - combobox [ref=f9e526] [cursor=pointer]

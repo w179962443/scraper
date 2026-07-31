@@ -1,0 +1,40 @@
+[     703ms] [LOG] %c知乎 ฅ՞•ﻌ•՞ฅ color:#1772F6;font-weight:bold;font-size:6em;padding:10px 30px;text-shadow:0.7px -1px 0 rgb(255 255 255 / 100%),1.4px -2px 0 rgb(255 255 255 / 96%),2.0999999999999996px -3px 0 rgb(255 255 255 / 92%),2.8px -4px 0 rgb(255 255 255 / 88%),-1px 1px 2px rgb(0 0 0 / 70%),-2px 2px 4px rgb(0 0 0 / 70%),-3px 3px 6px rgb(0 0 0 / 70%);background: linear-gradient(to right top,oklab(58.2% -0.04 -0.21),oklab(58.2% -0.376 -0.21)); @ https://static.zhihu.com/heifetz/column.app.d02363e7afd82a0c04c7.js:0
+[     703ms] [LOG] 加入知乎 https://s.zhihu.com/BDXoD @ https://static.zhihu.com/heifetz/column.app.d02363e7afd82a0c04c7.js:0
+[     720ms] [LOG] article  @ https://static.zhihu.com/heifetz/2659.app.33123e3a743589eeee06.js:82
+[     742ms] [LOG] article  @ https://static.zhihu.com/heifetz/2659.app.33123e3a743589eeee06.js:82
+[     759ms] [LOG] article  @ https://static.zhihu.com/heifetz/2659.app.33123e3a743589eeee06.js:82
+[     766ms] [LOG] article  @ https://static.zhihu.com/heifetz/2659.app.33123e3a743589eeee06.js:82
+[     770ms] [LOG] article  @ https://static.zhihu.com/heifetz/2659.app.33123e3a743589eeee06.js:82
+[     781ms] [LOG] article  @ https://static.zhihu.com/heifetz/2659.app.33123e3a743589eeee06.js:82
+[    1004ms] [LOG] article  @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    1013ms] [LOG] article  @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    1027ms] [LOG] article  @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    1041ms] [LOG] article  @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    1054ms] [LOG] article  @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    1113ms] [LOG] [INFO] [Zhida: WebView] [Theme Web] pull theme from RN @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    1113ms] [WARNING] MMKV not available, fallback @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    1143ms] [WARNING] MMKV not available, fallback @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    1374ms] [INFO] appid: 2285, userInfo:{"user_unique_id":"7668531725685212698","web_id":"7668531725685212698"} @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    1374ms] [INFO] appid: 2285, sdk is ready, version is 0.0.3-lite, you can report now !!! @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    1382ms] [LOG] article  @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    1872ms] [LOG] frame on registerListener @ https://game.weixin.qq.com/cgi-bin/minigame/static/pc-gamesdk-alpha/wxgamesdkframe.html:0
+[    2243ms] [ERROR] Access to XMLHttpRequest at 'https://118.89.204.198/resolv?host=www.zhihu.com&os_type=web' from origin 'https://zhuanlan.zhihu.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ https://zhuanlan.zhihu.com/p/38639748:0
+[    2243ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://118.89.204.198/resolv?host=www.zhihu.com&os_type=web:0
+[    2245ms] [LOG] frame on sync_method {getGameSession: } @ https://game.weixin.qq.com/cgi-bin/minigame/static/pc-gamesdk-alpha/wxgamesdkframe.html:0
+[    2264ms] [LOG] hasThird true @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    2298ms] [LOG] frame on invoke {apiName: getGameSession, args: Object} @ https://game.weixin.qq.com/cgi-bin/minigame/static/pc-gamesdk-alpha/wxgamesdkframe.html:0
+[    2309ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://localhost.weixin.qq.com:14019/wx_game_base/api/business:0
+[    5309ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_CLOSED @ https://localhost.weixin.qq.com:14016/wx_game_base/api/business:0
+[    5409ms] [ERROR] pc_article_bottom 加载三方广告失败（8000ms 内未返回或异常）: ylh GDTError: Match no ad. Please DON'T retry immediately.
+    at lr.loadNativeAdData (https://qzs.gdtimg.com/union/res/pc/ylh-pc-ad-sdk.v1.36.36.js:17:59431)
+    at async hr.execute (https://qzs.gdtimg.com/union/res/pc/ylh-pc-ad-sdk.v1.36.36.js:17:59848)
+    at async Proxy.loadNativeAdData (https://qzs.gdtimg.com/union/res/pc/ylh-pc-ad-sdk.v1.36.36.js:17:90213) @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    5409ms] [LOG] article  @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[    5413ms] [ERROR] new_article_right 加载三方广告失败（8000ms 内未返回或异常）: ylh GDTError: Match no ad. Please DON'T retry immediately.
+    at lr.loadNativeAdData (https://qzs.gdtimg.com/union/res/pc/ylh-pc-ad-sdk.v1.36.36.js:17:59431)
+    at async hr.execute (https://qzs.gdtimg.com/union/res/pc/ylh-pc-ad-sdk.v1.36.36.js:17:59848)
+    at async Proxy.loadNativeAdData (https://qzs.gdtimg.com/union/res/pc/ylh-pc-ad-sdk.v1.36.36.js:17:90213) @ https://unpkg.zhimg.com/@cfe/sentry-script@1.3.1/dist/init.js:0
+[   10307ms] [ERROR] Error: timeout
+    at https://game.weixin.qq.com/cgi-bin/minigame/static/pc-gamesdk-alpha/wxgamesdkframe.html:1:9167
+    at Generator.throw (<anonymous>)
+    at a (https://game.weixin.qq.com/cgi-bin/minigame/static/pc-gamesdk-alpha/wxgamesdkframe.html:1:7941) @ https://game.weixin.qq.com/cgi-bin/minigame/static/pc-gamesdk-alpha/wxgamesdkframe.html:0

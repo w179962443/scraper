@@ -1,6 +1,6 @@
 # 知乎当前页数据导出器
 
-这是一个面向 **Chrome Manifest V3** 的知乎问答数据导出扩展：
+这是一个面向 **Chrome Manifest V3** 的知乎问答与专栏文章数据导出扩展：
 
 1. 用户自己完成登录、验证码和页面操作；
 2. 插件只在指定域名运行；
@@ -35,16 +35,18 @@ npm run build
 
 ## 2. 当前支持的知乎页面
 
-仅在 `https://www.zhihu.com/*` 运行，并支持：
+在 `https://www.zhihu.com/*` 和 `https://zhuanlan.zhihu.com/*` 运行，并支持：
 
 - 问题页：`/question/{questionId}`；
-- 回答详情页：`/question/{questionId}/answer/{answerId}`。
+- 回答详情页：`/question/{questionId}/answer/{answerId}`；
+- 专栏文章详情页：`https://zhuanlan.zhihu.com/p/{articleId}`。
 
-导出的字段为问题 ID/标题、回答 ID/链接、作者显示名和当前已渲染的回答正文。正文中的图片
+问答页导出的字段为问题 ID/标题、回答 ID/链接、作者显示名和当前已渲染的回答正文；专栏
+文章页导出的字段为文章 ID/标题/链接、作者显示名和当前已渲染的文章正文。正文中的图片
 （以及已经渲染出来的视频）也会通过 `chrome.downloads` 一并下载到本地，保存在与导出文件
 同名的 `_files` 子目录里，避免图床链接失效后正文出现空洞；下载结果（成功与否、本地路径）
-会写回 JSON/CSV 里的 `media` 字段。其他页面（例如热榜、用户主页和私信）会明确提示不支持，
-不会导出整页文本。
+会写回 JSON/CSV 里的 `media` 字段。其他页面（例如热榜、用户主页、私信、专栏首页和写文章页）
+会明确提示不支持，不会导出整页文本。
 
 完整范围见 [`docs/zhihu-站点需求说明.md`](docs/zhihu-站点需求说明.md)。
 
