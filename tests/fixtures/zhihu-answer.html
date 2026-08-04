@@ -9,9 +9,13 @@
         <button class="Button QuestionRichText-more">显示全部</button>
       </div>
       <div class="QuestionAnswer-content">
-        <a href="/question/123456789/answer/987654321">查看回答</a>
-        <span class="AuthorInfo-name">示例作者</span>
-        <div class="RichContent-inner">这是一条详情页回答。</div>
+        <div class="ContentItem AnswerItem" itemType="http://schema.org/Answer" itemscope="">
+          <a href="/question/123456789/answer/987654321">查看回答</a>
+          <span class="AuthorInfo-name">示例作者</span>
+          <meta itemProp="upvoteCount" content="11180" />
+          <meta itemProp="commentCount" content="819" />
+          <div class="RichContent-inner">这是一条详情页回答。</div>
+        </div>
       </div>
     </main>
   </body>

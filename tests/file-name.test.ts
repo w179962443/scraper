@@ -13,9 +13,9 @@ const dataset: ExtractedDataset = {
 };
 
 describe('file name', () => {
-  test('uses a safe folder and file name', () => {
+  test('uses a safe folder and file name in Beijing time', () => {
     expect(buildFileName(dataset, 'json')).toBe(
-      '示例-站点/示例-站点_列表-当前页_20260729-134500Z.json',
+      '示例-站点/示例-站点_列表-当前页_20260729-214500.json',
     );
   });
 });

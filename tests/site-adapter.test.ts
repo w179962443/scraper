@@ -10,6 +10,14 @@ const answerWithMediaFixturePath = resolve(
   process.cwd(),
   'tests/fixtures/zhihu-answer-with-media.html',
 );
+const answerWithMoreAnswersFixturePath = resolve(
+  process.cwd(),
+  'tests/fixtures/zhihu-answer-with-more-answers.html',
+);
+const answerWithCommentsFixturePath = resolve(
+  process.cwd(),
+  'tests/fixtures/zhihu-answer-with-comments.html',
+);
 const articleFixturePath = resolve(process.cwd(), 'tests/fixtures/zhihu-article.html');
 const articleEmptyFixturePath = resolve(
   process.cwd(),
@@ -36,6 +44,8 @@ describe('site adapter', () => {
       answerUrl: 'https://www.zhihu.com/question/123456789/answer/987654321',
       authorName: '示例作者',
       answerText: '第一段回答，包含中文、逗号和换行。 第二段回答。',
+      voteupCount: 100,
+      commentCount: 5,
     });
   });
 
@@ -56,6 +66,66 @@ describe('site adapter', () => {
       '这是一段被折叠的问题描述节选，末尾会被知乎截断并加上省略号…',
     );
     expect(result.records[0]?.questionMedia).toEqual([]);
+    // 赞同数/评论数来自 schema.org 结构化数据（meta itemProp），是精确整数。
+    expect(result.records[0]?.voteupCount).toBe(11180);
+    expect(result.records[0]?.commentCount).toBe(819);
+    // 该 fixture 没有展开评论区，comments 应该是空数组而不是报错。
+    expect(result.records[0]?.comments).toEqual([]);
+  });
+
+  test('extracts every rendered answer on an answer-detail page, including ones loaded below "更多回答"', () => {
+    document.documentElement.innerHTML = readFileSync(answerWithMoreAnswersFixturePath, 'utf8');
+
+    const result = extractCurrentPage(
+      document,
+      'https://www.zhihu.com/question/123456789/answer/987654321',
+    );
+
+    expect(result.pageType).toBe('answer-detail');
+    // 之前的 bug：这里只会返回置顶的目标回答一条记录，“更多回答”里已经
+    // 加载出来的回答会被丢弃。现在应该三条都导出。
+    expect(result.records).toHaveLength(3);
+    expect(result.records.map((record) => record.answerId)).toEqual([
+      '987654321',
+      '987654322',
+      '987654323',
+    ]);
+    expect(result.records[0]).toMatchObject({
+      authorName: '示例作者',
+      answerText: '这是置顶的目标回答。',
+      voteupCount: 11180,
+      commentCount: 819,
+    });
+    expect(result.records[1]).toMatchObject({
+      authorName: '更多回答作者一',
+      answerText: '这是“更多回答”里滚动加载出来的第一条。',
+      voteupCount: 42,
+      commentCount: 3,
+    });
+    // 没有提供 meta 计数字段时应该是 null，而不是 0 或缺失。
+    expect(result.records[2]).toMatchObject({
+      authorName: '更多回答作者二',
+      answerText: '这是“更多回答”里滚动加载出来的第二条。',
+      voteupCount: null,
+      commentCount: null,
+    });
+  });
+
+  test('extracts top-level comments after the user expands the comment panel, excluding nested replies', () => {
+    document.documentElement.innerHTML = readFileSync(answerWithCommentsFixturePath, 'utf8');
+
+    const result = extractCurrentPage(
+      document,
+      'https://www.zhihu.com/question/123456789/answer/987654321',
+    );
+
+    const record = result.records[0];
+    expect(record?.voteupCount).toBe(200);
+    expect(record?.commentCount).toBe(2);
+    expect(record?.comments).toEqual([
+      { author: '评论作者一', text: '这是第一条评论，包含中文、逗号和换行。', likeCount: 123 },
+      { author: '评论作者二', text: '这是第二条评论，没有楼中楼回复。', likeCount: 7 },
+    ]);
   });
 
   test('prefers the rendered rich content over a hidden SEO copy and collects media URLs', () => {

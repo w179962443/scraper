@@ -13,21 +13,31 @@
           <p>2023年768.21万对</p>
         </span>
       </div>
-      <div class="QuestionAnswer-content">
-        <a href="/question/123456789/answer/987654321">查看回答</a>
-        <span class="AuthorInfo-name">示例作者</span>
-        <div class="RichContent-inner">第一段回答，包含中文、逗号和换行。
-          第二段回答。</div>
-      </div>
-      <div class="QuestionAnswer-content">
-        <a href="/question/123456789/answer/987654322">查看回答</a>
-        <span class="AuthorInfo-name">另一位作者</span>
-        <div class="RichContent-inner">第二条回答。</div>
-      </div>
-      <div class="QuestionAnswer-content">
-        <a href="/question/123456789/answer/987654321">重复回答</a>
-        <span class="AuthorInfo-name">示例作者</span>
-        <div class="RichContent-inner">不应重复导出。</div>
+      <div class="List">
+        <div class="List-item">
+          <div class="ContentItem AnswerItem" itemType="http://schema.org/Answer" itemscope="">
+            <a href="/question/123456789/answer/987654321">查看回答</a>
+            <span class="AuthorInfo-name">示例作者</span>
+            <meta itemProp="upvoteCount" content="100" />
+            <meta itemProp="commentCount" content="5" />
+            <div class="RichContent-inner">第一段回答，包含中文、逗号和换行。
+              第二段回答。</div>
+          </div>
+        </div>
+        <div class="List-item">
+          <div class="ContentItem AnswerItem" itemType="http://schema.org/Answer" itemscope="">
+            <a href="/question/123456789/answer/987654322">查看回答</a>
+            <span class="AuthorInfo-name">另一位作者</span>
+            <div class="RichContent-inner">第二条回答。</div>
+          </div>
+        </div>
+        <div class="List-item">
+          <div class="ContentItem AnswerItem" itemType="http://schema.org/Answer" itemscope="">
+            <a href="/question/123456789/answer/987654321">重复回答</a>
+            <span class="AuthorInfo-name">示例作者</span>
+            <div class="RichContent-inner">不应重复导出。</div>
+          </div>
+        </div>
       </div>
     </main>
   </body>
