@@ -126,8 +126,13 @@ async function extractAndDownload(tabId: number): Promise<void> {
     mediaSummary.total > 0
       ? `，媒体文件 ${mediaSummary.succeeded}/${mediaSummary.total} 个成功`
       : '';
+  const commentNote =
+    dataset.pageType === 'question' || dataset.pageType === 'answer-detail'
+      ? `，当前页评论 ${dataset.records.reduce((count, record) =>
+          count + (Array.isArray(record.comments) ? record.comments.length : 0), 0)} 条`
+      : '';
   const level = mediaSummary.succeeded < mediaSummary.total ? 'error' : 'success';
-  await notifyTab(tabId, level, `已保存：${filename}${mediaNote}`);
+  await notifyTab(tabId, level, `已保存：${filename}${commentNote}${mediaNote}`);
 }
 
 

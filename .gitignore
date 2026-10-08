@@ -3,5 +3,6 @@ node_modules/
 .wxt/
 .output/
 coverage/
+知乎页面/
 *.zip
 .DS_Store

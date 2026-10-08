@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+  <head><title>新版评论示例 - 知乎</title></head>
+  <body>
+    <main>
+      <h1 class="QuestionHeader-title">如何保存评论？</h1>
+      <div class="ContentItem AnswerItem" itemtype="http://schema.org/Answer"
+           data-zop='{"type":"answer","itemId":"987654321"}'>
+        <span class="AuthorInfo-name">回答作者</span>
+        <div class="RichContent-inner">回答正文。</div>
+        <meta itemprop="commentCount" content="20" />
+        <div class="Comments-container">
+          <div class="CommentList">
+            <div data-id="101">
+              <div class="CommentItem">
+                <a href="https://www.zhihu.com/people/avatar-one"><img alt="" /></a>
+                <div>
+                  <a href="https://www.zhihu.com/people/author-one">评论作者一</a>
+                  <div class="CommentContent">第一条评论，含中文、逗号和换行。</div>
+                  <div><button>&#8203;回复</button><button>&#8203;49</button></div>
+                </div>
+              </div>
+              <div data-id="reply-1">
+                <a href="https://www.zhihu.com/people/replier">回复作者</a>
+                <div class="CommentContent">楼中楼回复，不应导出。</div>
+              </div>
+              <button>展开其他 2 条回复</button>
+            </div>
+            <div data-id="102">
+              <div class="CommentItem">
+                <div>
+                  <div class="CommentContent">第二条评论，无作者或点赞数。</div>
+                  <div><button>&#8203;回复</button><button>&#8203;喜欢</button></div>
+                </div>
+              </div>
+            </div>
+            <div data-id="101">
+              <div class="CommentItem">
+                <div>
+                  <a href="https://www.zhihu.com/people/duplicate">重复评论作者</a>
+                  <div class="CommentContent">重复评论，不应导出。</div>
+                  <div><button>&#8203;回复</button><button>&#8203;1</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

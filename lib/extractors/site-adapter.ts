@@ -188,6 +188,9 @@ function extractAnswerRecord(
 ): DataRecord {
   const answerUrl = answerUrlFromNode(answer, url) || url.href;
   const contentNode = firstElement(answer, CONTENT_SELECTORS);
+  if (!contentNode) {
+    throw new Error('回答正文尚未加载完成，请稍后重试。');
+  }
   const questionDetail = extractQuestionDetail(document, url);
 
   return {
@@ -199,7 +202,7 @@ function extractAnswerRecord(
     answerUrl,
     authorName: textOf(answer, ['.AuthorInfo-name', '[itemprop="author"]']),
     answerText: textOf(answer, CONTENT_SELECTORS).slice(0, 50_000),
-    media: contentNode ? extractMedia(contentNode, url) : [],
+    media: extractMedia(contentNode, url),
     voteupCount: metaCount(answer, 'upvoteCount'),
     commentCount: metaCount(answer, 'commentCount'),
     comments: extractComments(answer),
@@ -229,7 +232,7 @@ interface CommentRecord {
 }
 
 /**
- * 提取用户点击回答下方“N 条评论”展开后、当前 DOM 里已经渲染出来的一级评论。
+ * 提取评论区展开后、当前 DOM 里已经渲染出来的一级评论。
  *
  * 不会点击“点击查看全部评论”——只导出当前已经展开加载的这一部分；也不会展开
  * 楼中楼的“查看全部 x 条回复”。评论区每一条“串”在 DOM 里大致是这样的结构：
@@ -238,6 +241,46 @@ interface CommentRecord {
  * 因此只把“排在同一层最前面”的块当作一级评论，后面的兄弟块视为楼中楼回复预览。
  */
 function extractComments(root: HTMLElement): CommentRecord[] {
+  const commentsContainer = root.querySelector('.Comments-container');
+  if (!commentsContainer) return [];
+
+  // 新版评论列表给每条一级评论提供 data-id。正文、作者和操作按钮都在
+  // .CommentContent 所在的内容块中；楼中楼回复位于同一 data-id 容器的后面。
+  // 先按业务 ID 提取和去重，避免把回复预览混成一级评论。
+  const commentRows = Array.from(
+    commentsContainer.querySelectorAll<HTMLElement>('[data-id]'),
+  ).filter((row) => !row.parentElement?.closest('[data-id]'));
+  if (commentRows.length > 0) {
+    const seenIds = new Set<string>();
+    const comments: CommentRecord[] = [];
+
+    for (const row of commentRows) {
+      const id = row.getAttribute('data-id')?.trim();
+      if (!id || seenIds.has(id)) continue;
+
+      const content = row.querySelector('.CommentContent');
+      const contentBlock = content?.parentElement;
+      if (!content || !contentBlock) continue;
+
+      seenIds.add(id);
+      const author = Array.from(contentBlock.querySelectorAll('a[href*="/people/"]'))
+        .map((link) => normalizeText(link.textContent))
+        .find(Boolean) ?? '';
+      const likeText = Array.from(contentBlock.querySelectorAll('button'))
+        .map((button) => normalizeText(button.textContent).replace(/[\u200B-\u200D\uFEFF]/g, ''))
+        .find((value) => /^\d+(?:,\d{3})*$/.test(value));
+
+      comments.push({
+        author,
+        text: normalizeText(content.textContent),
+        likeCount: likeText ? parseNumber(likeText) : null,
+      });
+    }
+
+    return comments;
+  }
+
+  // 旧版 CommentItemV2 没有 data-id，保留已有的结构识别逻辑。
   const replyButtons = Array.from(root.querySelectorAll('button')).filter(
     (button) => normalizeText(button.textContent) === '回复',
   );
@@ -343,6 +386,22 @@ function extractMedia(contentNode: Element, url: URL): MediaReference[] {
 }
 
 function answerUrlFromNode(node: HTMLElement, url: URL): string {
+  const questionId = questionIdFromUrl(url.href);
+  const dataZop = node.getAttribute('data-zop');
+  if (questionId && dataZop) {
+    try {
+      const value: unknown = JSON.parse(dataZop);
+      if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+        const { type, itemId } = value as Record<string, unknown>;
+        if (type === 'answer' && typeof itemId === 'string' && /^\d+$/.test(itemId)) {
+          return new URL(`/question/${questionId}/answer/${itemId}`, url.origin).href;
+        }
+      }
+    } catch {
+      // 站点属性不是有效 JSON 时，仍可尝试读取卡片内的回答链接。
+    }
+  }
+
   const href = attrOf(node, 'a[href*="/answer/"]', 'href');
   return absoluteUrl(href, url.href);
 }

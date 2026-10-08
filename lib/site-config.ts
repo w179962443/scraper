@@ -7,7 +7,7 @@ export type ExportFormat = 'json' | 'csv';
 export const SITE = {
   extensionName: '知乎当前页数据导出器',
   description:
-    '右键提取知乎问答页（www.zhihu.com）和专栏文章页（zhuanlan.zhihu.com）当前已渲染的数据并保存到本地。',
+    '右键导出知乎问答正文、当前页评论及专栏文章，保存到本地。',
   key: 'zhihu-com',
   matches: ['https://www.zhihu.com/*', 'https://zhuanlan.zhihu.com/*'],
   exportFormat: 'json' as ExportFormat,

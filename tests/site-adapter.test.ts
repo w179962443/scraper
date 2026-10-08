@@ -18,6 +18,14 @@ const answerWithCommentsFixturePath = resolve(
   process.cwd(),
   'tests/fixtures/zhihu-answer-with-comments.html',
 );
+const collapsedAnswerFixturePath = resolve(
+  process.cwd(),
+  'tests/fixtures/zhihu-answer-collapsed.html',
+);
+const modernCommentsFixturePath = resolve(
+  process.cwd(),
+  'tests/fixtures/zhihu-answer-modern-comments.html',
+);
 const articleFixturePath = resolve(process.cwd(), 'tests/fixtures/zhihu-article.html');
 const articleEmptyFixturePath = resolve(
   process.cwd(),
@@ -73,6 +81,16 @@ describe('site adapter', () => {
     expect(result.records[0]?.comments).toEqual([]);
   });
 
+  test('reports an answer whose body has not loaded', () => {
+    document.documentElement.innerHTML = readFileSync(answerFixturePath, 'utf8');
+    document.querySelector('.RichContent-inner')?.remove();
+
+    expect(() => extractCurrentPage(
+      document,
+      'https://www.zhihu.com/question/123456789/answer/987654321',
+    )).toThrow('回答正文尚未加载完成');
+  });
+
   test('extracts every rendered answer on an answer-detail page, including ones loaded below "更多回答"', () => {
     document.documentElement.innerHTML = readFileSync(answerWithMoreAnswersFixturePath, 'utf8');
 
@@ -111,6 +129,62 @@ describe('site adapter', () => {
     });
   });
 
+  test('uses validated data-zop IDs for collapsed answers without detail links and de-duplicates cards', () => {
+    document.documentElement.innerHTML = readFileSync(collapsedAnswerFixturePath, 'utf8');
+    const cards = document.querySelectorAll('.ContentItem.AnswerItem');
+    cards[1]?.parentElement?.append(cards[1].cloneNode(true));
+
+    const result = extractCurrentPage(
+      document,
+      'https://www.zhihu.com/question/123456789/answer/987654321',
+    );
+
+    expect(result.records).toHaveLength(3);
+    expect(result.summary?.recordCount).toBe(3);
+    expect(result.records.map((record) => record.answerId)).toEqual([
+      '987654321',
+      '987654322',
+      '987654323',
+    ]);
+    expect(result.records[1]).toMatchObject({
+      answerUrl: 'https://www.zhihu.com/question/123456789/answer/987654322',
+      authorName: '示例作者',
+      answerText: '第二条回答的折叠内容。',
+    });
+    expect(result.records[2]).toMatchObject({
+      answerUrl: 'https://www.zhihu.com/question/123456789/answer/987654323',
+      authorName: '',
+      answerText: '第三条回答，包含中文、逗号和换行。',
+    });
+  });
+
+  test('rejects malformed data-zop IDs while retaining the answer-link fallback', () => {
+    document.documentElement.innerHTML = readFileSync(collapsedAnswerFixturePath, 'utf8');
+    const cards = document.querySelectorAll<HTMLElement>('.ContentItem.AnswerItem');
+    cards[1]?.setAttribute('data-zop', '{"type":"article","itemId":"987654322"}');
+    cards[2]?.setAttribute('data-zop', '{"type":"answer","itemId":"../unsafe"}');
+
+    const withoutFallback = extractCurrentPage(
+      document,
+      'https://www.zhihu.com/question/123456789/answer/987654321',
+    );
+    expect(withoutFallback.records.map((record) => record.answerId)).toEqual(['987654321']);
+
+    cards[1]?.setAttribute('data-zop', 'not valid JSON');
+    cards[1]?.insertAdjacentHTML(
+      'afterbegin',
+      '<a href="/question/123456789/answer/987654322">详情链接</a>',
+    );
+    const withFallback = extractCurrentPage(
+      document,
+      'https://www.zhihu.com/question/123456789/answer/987654321',
+    );
+    expect(withFallback.records.map((record) => record.answerId)).toEqual([
+      '987654321',
+      '987654322',
+    ]);
+  });
+
   test('extracts top-level comments after the user expands the comment panel, excluding nested replies', () => {
     document.documentElement.innerHTML = readFileSync(answerWithCommentsFixturePath, 'utf8');
 
@@ -125,6 +199,22 @@ describe('site adapter', () => {
     expect(record?.comments).toEqual([
       { author: '评论作者一', text: '这是第一条评论，包含中文、逗号和换行。', likeCount: 123 },
       { author: '评论作者二', text: '这是第二条评论，没有楼中楼回复。', likeCount: 7 },
+    ]);
+  });
+
+  test('extracts de-duplicated comments from the current data-id list without nested replies', () => {
+    document.documentElement.innerHTML = readFileSync(modernCommentsFixturePath, 'utf8');
+
+    const result = extractCurrentPage(
+      document,
+      'https://www.zhihu.com/question/123456789/answer/987654321',
+    );
+
+    expect(result.records).toHaveLength(1);
+    expect(result.records[0]?.commentCount).toBe(20);
+    expect(result.records[0]?.comments).toEqual([
+      { author: '评论作者一', text: '第一条评论，含中文、逗号和换行。', likeCount: 49 },
+      { author: '', text: '第二条评论，无作者或点赞数。', likeCount: null },
     ]);
   });
 
