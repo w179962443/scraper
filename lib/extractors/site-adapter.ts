@@ -1,5 +1,15 @@
 import { SITE } from '../site-config';
-import type { DataRecord, ExtractedDataset, JsonValue, MediaReference } from '../types';
+import { version as contentVersion } from '../../package.json';
+import { zhihuPageType } from '../zhihu-page-url';
+import type { DataRecord, ExtractedDataset, MediaReference } from '../types';
+import {
+  extractCommentsFromContainer,
+  commentsAreEmpty,
+  findArticleCommentsContainer,
+  findCommentDialogs,
+  findOpenedDialogOwner,
+  type PreparedComments,
+} from './zhihu-comments';
 import {
   absoluteUrl,
   attrOf,
@@ -7,10 +17,35 @@ import {
   firstElement,
   normalizeText,
   parseInertHtml,
-  parseNumber,
   textOf,
   textWithLineBreaksFromElement,
 } from '../dom-utils';
+
+interface InlineCommentState {
+  containerCount: number;
+  commentContentCount: number;
+  readableCommentCount: number;
+  emptyPanelCount: number;
+  [key: string]: number;
+}
+
+export type AnswerCommentStates = ReadonlyMap<HTMLElement, InlineCommentState>;
+
+/** 临时诊断只计数，不保存 DOM、正文、作者或页面属性。 */
+export function collectAnswerCommentStates(document: Document): AnswerCommentStates {
+  return new Map(Array.from(document.querySelectorAll<HTMLElement>(ANSWER_CARD_SELECTOR))
+    .map((card) => [card, inlineCommentState(card)]));
+}
+
+function inlineCommentState(card: HTMLElement): InlineCommentState {
+  const panels = Array.from(card.querySelectorAll('.Comments-container'));
+  return {
+    containerCount: panels.length,
+    commentContentCount: panels.reduce((count, panel) => count + panel.querySelectorAll('.CommentContent').length, 0),
+    readableCommentCount: panels.reduce((count, panel) => count + extractCommentsFromContainer(panel).length, 0),
+    emptyPanelCount: panels.filter(commentsAreEmpty).length,
+  };
+}
 
 /**
  * 这里是每个域名最主要的二次开发文件。
@@ -23,10 +58,15 @@ import {
 export function extractCurrentPage(
   document: Document,
   locationUrl: string,
+  preparedComments: PreparedComments = new Map(),
+  initialCommentStates?: AnswerCommentStates,
 ): ExtractedDataset {
+  if (Array.from(preparedComments.keys()).some((root) => !root.isConnected || root.ownerDocument !== document)) {
+    throw new Error('页面在读取评论后发生变化，请重新导出。');
+  }
   const url = new URL(locationUrl);
   const pageType = detectPageType(document, url);
-  const records = extractByPageType(pageType, document, url);
+  const records = extractByPageType(pageType, document, url, preparedComments);
 
   if (records.length === 0) {
     throw new Error(
@@ -44,56 +84,73 @@ export function extractCurrentPage(
     records,
     summary: {
       recordCount: records.length,
+      ...(pageType === 'answer-detail' && initialCommentStates ? {
+        commentDiagnostics: {
+          contentVersion,
+          answers: records.map((record) => {
+            const card = Array.from(document.querySelectorAll<HTMLElement>(ANSWER_CARD_SELECTOR))
+              .find((node) => answerIdFromUrl(answerUrlFromNode(node, url)) === record.answerId);
+            return {
+              answerId: record.answerId ?? '',
+              before: card ? initialCommentStates.get(card) ?? null : null,
+              after: card ? inlineCommentState(card) : null,
+              preparedCommentCount: card ? preparedComments.get(card)?.length ?? null : null,
+              exportedCommentCount: Array.isArray(record.comments) ? record.comments.length : 0,
+            };
+          }),
+        },
+      } : {}),
     },
   };
 }
 
 export function detectPageType(document: Document, url: URL): string {
-  if (/^\/question\/\d+\/answer\/\d+\/?$/.test(url.pathname)) {
-    return 'answer-detail';
-  }
+  return zhihuPageType(url);
+}
 
-  if (/^\/question\/\d+\/?$/.test(url.pathname)) {
-    return 'question';
+/** 刷新后以真实正文节点判断是否就绪，评论仍由现有准备流程等待。 */
+export function isPageReadyForExtraction(document: Document, url: URL): boolean {
+  if (document.readyState === 'loading') return false;
+  const bodyReady = (node: Element | null): boolean => !!node &&
+    (!!node.textContent?.trim() || !!node.querySelector('img, video, source'));
+  if (zhihuPageType(url) === 'article') {
+    const content = firstElement(document, ARTICLE_CONTENT_SELECTORS);
+    return !!content?.closest('article.Post-Main') && bodyReady(content);
   }
-
-  // 专栏文章只出现在 zhuanlan.zhihu.com 这个子域名下，必须同时校验 hostname，
-  // 避免误判其他域名下恰好带 /p/数字 路径的页面。
-  if (url.hostname === 'zhuanlan.zhihu.com' && /^\/p\/\d+\/?$/.test(url.pathname)) {
-    return 'article';
-  }
-
-  return 'unsupported';
+  if (zhihuPageType(url) !== 'answer-detail') return false;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>(ANSWER_CARD_SELECTOR));
+  return cards.some((card) => answerIdFromUrl(answerUrlFromNode(card, url)) === answerIdFromUrl(url.href)) && cards.every((card) =>
+    !!answerIdFromUrl(answerUrlFromNode(card, url)) && bodyReady(firstElement(card, CONTENT_SELECTORS)),
+  );
 }
 
 function extractByPageType(
   pageType: string,
   document: Document,
   url: URL,
+  preparedComments: PreparedComments,
 ): DataRecord[] {
   switch (pageType) {
     case 'answer-detail':
-      return extractAnswerDetail(document, url);
-    case 'question':
-      return extractQuestionAnswers(document, url);
+      return extractAnswerDetail(document, url, preparedComments);
     case 'article':
-      return [extractArticleDetail(document, url)];
+      return [extractArticleDetail(document, url, preparedComments)];
+    case 'unsupported-question':
+      throw new Error('问题页会持续加载回答，不支持导出。请打开具体回答详情页（/question/问题ID/answer/回答ID）后重试。');
     default:
-      throw new Error('当前仅支持知乎问题页、回答详情页和专栏文章页。');
+      throw new Error('当前仅支持知乎回答详情页和专栏文章页。');
   }
 }
 
 // 回答卡片的真实根节点。回答详情页顶部置顶的目标回答外面会多包一层
 // `.QuestionAnswer-content`，但它下面“更多回答”里已经滚动/加载出来的回答，
-// 以及问题页（question pageType）的完整回答列表，都只是把同一个
-// `.ContentItem.AnswerItem` 卡片放进 `.List-item` 之类的列表容器——两种场景下
-// 卡片本身都带 `itemType="http://schema.org/Answer"`。直接扫描这个卡片本身、
-// 不依赖外层容器的类名，才能同时覆盖“第一个回答”和“更多回答”，这两者共用
-// 同一套提取逻辑（extractAnswerCards）。
+// 只是把同一个 `.ContentItem.AnswerItem` 卡片放进 `.List-item` 之类的列表容器。
+// 卡片本身带 `itemType="http://schema.org/Answer"`。直接扫描卡片本身，不依赖
+// 外层容器的类名，才能同时覆盖“第一个回答”和“更多回答”。
 const ANSWER_CARD_SELECTOR = '.ContentItem.AnswerItem';
 
-function extractAnswerDetail(document: Document, url: URL): DataRecord[] {
-  const answers = extractAnswerCards(document, url);
+function extractAnswerDetail(document: Document, url: URL, preparedComments: PreparedComments): DataRecord[] {
+  const answers = extractAnswerCards(document, url, preparedComments);
   if (answers.length === 0) {
     throw new Error('回答内容尚未加载完成，请稍后重试。');
   }
@@ -101,45 +158,48 @@ function extractAnswerDetail(document: Document, url: URL): DataRecord[] {
   return answers;
 }
 
-function extractQuestionAnswers(document: Document, url: URL): DataRecord[] {
-  const answers = extractAnswerCards(document, url);
-  if (answers.length === 0) {
-    throw new Error('问题页中的回答尚未加载完成，或当前问题暂无可导出的回答。');
-  }
-
-  return answers;
-}
-
 // 按回答 ID 去重后提取当前 DOM 中所有已渲染的回答卡片：既包含回答详情页
-// 顶部的目标回答，也包含它下面“更多回答”里已经加载出来的回答，还包含
-// 问题页（question pageType）里的完整回答列表。
-function extractAnswerCards(document: Document, url: URL): DataRecord[] {
+// 顶部的目标回答，也包含它下面“更多回答”里已经加载出来的回答。
+function extractAnswerCards(document: Document, url: URL, preparedComments: PreparedComments): DataRecord[] {
   const answers = Array.from(
     document.querySelectorAll<HTMLElement>(ANSWER_CARD_SELECTOR),
   );
 
+  const comments = new Map(preparedComments);
+  const dialogs = findCommentDialogs(document);
+  if (dialogs.length > 1) throw new Error('找到多个评论弹窗，请先关闭多余弹窗后重试。');
+  if (dialogs[0]) {
+    const owner = findOpenedDialogOwner(answers);
+    if (!comments.has(owner)) comments.set(owner, extractCommentsFromContainer(dialogs[0]));
+  }
   const seenAnswerIds = new Set<string>();
   return answers.filter((answer) => {
     const answerId = answerIdFromUrl(answerUrlFromNode(answer, url));
     if (!answerId || seenAnswerIds.has(answerId)) return false;
     seenAnswerIds.add(answerId);
     return true;
-  }).map((answer) => extractAnswerRecord(answer, document, url));
+  }).map((answer) => extractAnswerRecord(answer, document, url, comments));
 }
 
-function extractArticleDetail(document: Document, url: URL): DataRecord {
+function extractArticleDetail(document: Document, url: URL, preparedComments: PreparedComments): DataRecord {
   const contentNode = firstElement(document, ARTICLE_CONTENT_SELECTORS);
   if (!contentNode) {
     throw new Error('文章正文尚未加载完成，请稍后重试。');
   }
+  const articleRoot = contentNode.closest<HTMLElement>('article.Post-Main');
+  const articleFields = articleRoot ?? document;
+  const commentsContainer = articleRoot ? findArticleCommentsContainer(articleRoot) : null;
 
   return {
     articleId: articleIdFromUrl(url.href),
-    articleTitle: textOf(document, ['h1.Post-Title']),
+    articleTitle: textOf(articleFields, ['h1.Post-Title']),
     articleUrl: url.href,
-    authorName: textOf(document, ['.Post-Author .AuthorInfo-name', '.AuthorInfo-name']),
+    authorName: textOf(articleFields, ['.Post-Author .AuthorInfo-name', '.AuthorInfo-name']),
     articleText: textWithLineBreaksFromElement(contentNode).slice(0, 50_000),
     media: extractMedia(contentNode, url),
+    commentCount: articleRoot ? metaCount(articleRoot, 'commentCount') : null,
+    comments: (articleRoot && preparedComments.get(articleRoot)) ??
+      (commentsContainer ? extractCommentsFromContainer(commentsContainer) : []),
   };
 }
 
@@ -185,6 +245,7 @@ function extractAnswerRecord(
   answer: HTMLElement,
   document: Document,
   url: URL,
+  preparedComments: PreparedComments,
 ): DataRecord {
   const answerUrl = answerUrlFromNode(answer, url) || url.href;
   const contentNode = firstElement(answer, CONTENT_SELECTORS);
@@ -192,6 +253,7 @@ function extractAnswerRecord(
     throw new Error('回答正文尚未加载完成，请稍后重试。');
   }
   const questionDetail = extractQuestionDetail(document, url);
+  const commentsContainer = answer.querySelector('.Comments-container');
 
   return {
     questionId: questionIdFromUrl(answerUrl) || questionIdFromUrl(url.href),
@@ -205,7 +267,8 @@ function extractAnswerRecord(
     media: extractMedia(contentNode, url),
     voteupCount: metaCount(answer, 'upvoteCount'),
     commentCount: metaCount(answer, 'commentCount'),
-    comments: extractComments(answer),
+    comments: preparedComments.get(answer) ??
+      (commentsContainer ? extractCommentsFromContainer(commentsContainer) : []),
   };
 }
 
@@ -221,138 +284,6 @@ function metaCount(root: ParentNode, itemProp: string): number | null {
 
   const value = Number(raw);
   return Number.isFinite(value) ? value : null;
-}
-
-/** 一条一级评论（不包含楼中楼回复）。 */
-interface CommentRecord {
-  author: string;
-  text: string;
-  likeCount: number | null;
-  [key: string]: JsonValue;
-}
-
-/**
- * 提取评论区展开后、当前 DOM 里已经渲染出来的一级评论。
- *
- * 不会点击“点击查看全部评论”——只导出当前已经展开加载的这一部分；也不会展开
- * 楼中楼的“查看全部 x 条回复”。评论区每一条“串”在 DOM 里大致是这样的结构：
- *   [一级评论本体, 0~N 条楼中楼回复预览（只有本来就有回复时才会出现）, 查看全部N条回复按钮（可选）]
- * 这几块内容是平级的兄弟节点，不是逐层嵌套，无法单纯通过嵌套深度区分楼层，
- * 因此只把“排在同一层最前面”的块当作一级评论，后面的兄弟块视为楼中楼回复预览。
- */
-function extractComments(root: HTMLElement): CommentRecord[] {
-  const commentsContainer = root.querySelector('.Comments-container');
-  if (!commentsContainer) return [];
-
-  // 新版评论列表给每条一级评论提供 data-id。正文、作者和操作按钮都在
-  // .CommentContent 所在的内容块中；楼中楼回复位于同一 data-id 容器的后面。
-  // 先按业务 ID 提取和去重，避免把回复预览混成一级评论。
-  const commentRows = Array.from(
-    commentsContainer.querySelectorAll<HTMLElement>('[data-id]'),
-  ).filter((row) => !row.parentElement?.closest('[data-id]'));
-  if (commentRows.length > 0) {
-    const seenIds = new Set<string>();
-    const comments: CommentRecord[] = [];
-
-    for (const row of commentRows) {
-      const id = row.getAttribute('data-id')?.trim();
-      if (!id || seenIds.has(id)) continue;
-
-      const content = row.querySelector('.CommentContent');
-      const contentBlock = content?.parentElement;
-      if (!content || !contentBlock) continue;
-
-      seenIds.add(id);
-      const author = Array.from(contentBlock.querySelectorAll('a[href*="/people/"]'))
-        .map((link) => normalizeText(link.textContent))
-        .find(Boolean) ?? '';
-      const likeText = Array.from(contentBlock.querySelectorAll('button'))
-        .map((button) => normalizeText(button.textContent).replace(/[\u200B-\u200D\uFEFF]/g, ''))
-        .find((value) => /^\d+(?:,\d{3})*$/.test(value));
-
-      comments.push({
-        author,
-        text: normalizeText(content.textContent),
-        likeCount: likeText ? parseNumber(likeText) : null,
-      });
-    }
-
-    return comments;
-  }
-
-  // 旧版 CommentItemV2 没有 data-id，保留已有的结构识别逻辑。
-  const replyButtons = Array.from(root.querySelectorAll('button')).filter(
-    (button) => normalizeText(button.textContent) === '回复',
-  );
-
-  const comments: CommentRecord[] = [];
-  const seenBlocks = new Set<Element>();
-
-  for (const replyButton of replyButtons) {
-    const located = locateCommentBlock(replyButton, root);
-    if (!located || seenBlocks.has(located.commentBlock)) continue;
-
-    // 只保留同一层里排在最前面的节点：楼中楼回复预览一定排在它后面。
-    if (located.commentBlock.parentElement?.firstElementChild !== located.commentBlock) {
-      continue;
-    }
-
-    seenBlocks.add(located.commentBlock);
-    comments.push(extractCommentFields(located.contentBlock, located.metaRow));
-  }
-
-  return comments;
-}
-
-/**
- * 从“回复”按钮往上找：先找到同时包含作者主页链接的最近祖先——也就是评论
- * 自身的内容块 contentBlock；它通向“回复”按钮的那个直接子节点就是元信息行
- * metaRow（日期/回复/点赞按钮所在的一行）；contentBlock 的父节点 commentBlock
- * 才是能和楼中楼回复预览比较兄弟顺序的最小单元。
- */
-function locateCommentBlock(
-  replyButton: Element,
-  root: HTMLElement,
-): { commentBlock: Element; contentBlock: Element; metaRow: Element } | null {
-  let metaRow: Element = replyButton;
-  let node: Element | null = replyButton.parentElement;
-
-  while (node && node !== root) {
-    if (node.querySelector('a[href*="zhihu.com/people/"]')) {
-      const commentBlock = node.parentElement;
-      if (!commentBlock) return null;
-      return { commentBlock, contentBlock: node, metaRow };
-    }
-    metaRow = node;
-    node = node.parentElement;
-  }
-
-  return null;
-}
-
-/**
- * 从评论内容块里拆出作者、正文和点赞数：正文取 contentBlock 直接子节点里
- * 排除作者链接和元信息行 metaRow 之后剩下的文本，避免把作者名、日期、
- * “回复”按钮文案混进正文。
- */
-function extractCommentFields(contentBlock: Element, metaRow: Element): CommentRecord {
-  const authorLink = contentBlock.querySelector('a[href*="zhihu.com/people/"]');
-  const author = normalizeText(authorLink?.textContent);
-
-  const textParts = Array.from(contentBlock.children)
-    .filter((child) => child !== metaRow && !(authorLink && child.contains(authorLink)))
-    .map((child) => normalizeText(child.textContent))
-    .filter((part) => part.length > 0);
-
-  const likeCountText = Array.from(metaRow.querySelectorAll('button'))
-    .map((button) => normalizeText(button.textContent))
-    .find((text) => text.length > 0 && text !== '回复');
-
-  return {
-    author,
-    text: normalizeText(textParts.join(' ')),
-    likeCount: likeCountText ? parseNumber(likeCountText) : null,
-  };
 }
 
 /**

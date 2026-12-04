@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head><title>已打开评论的文章 - 知乎</title></head>
+  <body>
+    <div class="Comments-container">
+      <div data-id="unrelated"><div><div class="CommentContent">主区域外的评论，不应导出。</div></div></div>
+    </div>
+    <main>
+      <article class="Post-Main Post-NormalMain">
+        <header class="Post-Header">
+          <h1 class="Post-Title">一篇含评论的示例文章</h1>
+          <div class="Post-Author"><span class="AuthorInfo-name">示例作者</span></div>
+          <meta itemprop="commentCount" content="4" />
+        </header>
+        <div class="Post-RichTextContainer">
+          <div class="RichText Post-RichText"><p>正文第一段。</p><p>正文第二段。</p></div>
+        </div>
+      </article>
+      <section class="Comments-container">
+        <div class="RichText Editable-content" contenteditable="true">评论输入框中的草稿，不应导出。</div>
+        <div class="CommentList">
+          <div data-id="article-comment-1">
+            <div class="CommentItem">
+              <div>
+                <a href="https://www.zhihu.com/people/author-one">文章评论作者一</a>
+                <div class="CommentContent">第一条评论，包含中文、逗号和换行。</div>
+                <div><button>&#8203;回复</button><button>&#8203;12</button></div>
+              </div>
+            </div>
+            <div data-id="nested-reply">
+              <div class="CommentContent">楼中楼回复，不应导出。</div>
+            </div>
+          </div>
+          <div data-id="article-comment-2">
+            <div class="CommentItem">
+              <div>
+                <div class="CommentContent">第二条评论，缺少作者和点赞数。</div>
+                <div><button>&#8203;回复</button><button>&#8203;喜欢</button></div>
+              </div>
+            </div>
+          </div>
+          <div data-id="article-comment-1">
+            <div class="CommentItem">
+              <div>
+                <a href="https://www.zhihu.com/people/duplicate">重复作者</a>
+                <div class="CommentContent">重复评论，不应导出。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

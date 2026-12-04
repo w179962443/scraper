@@ -4,5 +4,8 @@ node_modules/
 .output/
 coverage/
 知乎页面/
+知乎页面2/
 *.zip
 .DS_Store
+tools/codex-migration/.test-tmp/
+tools/codex-migration/__pycache__/

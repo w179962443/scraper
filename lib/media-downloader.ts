@@ -1,5 +1,5 @@
 import { browser, type Browser } from 'wxt/browser';
-import { safePart } from './file-name';
+import { relativeDownloadedFile, safePart } from './file-name';
 import type { DataRecord, JsonValue, MediaReference } from './types';
 
 /**
@@ -77,7 +77,7 @@ function isMediaReference(value: JsonValue): value is MediaReference {
 async function downloadOne(
     url: string,
     filename: string,
-): Promise<{ ok: boolean; error?: string }> {
+): Promise<{ ok: boolean; error?: string; filename?: string }> {
     let downloadId: number;
     try {
         downloadId = await browser.downloads.download({
@@ -93,7 +93,7 @@ async function downloadOne(
         };
     }
 
-    return new Promise((resolve) => {
+    const outcome = await new Promise<{ ok: boolean; error?: string }>((resolve) => {
         let settled = false;
 
         const timer = setTimeout(() => settle({ ok: false, error: '下载超时。' }), DOWNLOAD_TIMEOUT_MS);
@@ -125,8 +125,19 @@ async function downloadOne(
             else if (item.state === 'interrupted') {
                 settle({ ok: false, error: item.error ?? '下载被中断。' });
             }
-        });
+        }).catch(() => settle({ ok: false, error: '无法确认媒体下载状态。' }));
     });
+    if (!outcome.ok) return outcome;
+    try {
+        const items = await browser.downloads.search({ id: downloadId });
+        const actual = items[0];
+        const localFile = actual?.state === 'complete' && actual.filename
+            ? relativeDownloadedFile(actual.filename, filename) : null;
+        if (!localFile) return { ok: false, error: '媒体文件已下载，但无法确认预期目录中的实际文件名，请检查 Chrome 下载列表。' };
+        return { ok: true, filename: localFile };
+    } catch {
+        return { ok: false, error: '媒体文件已下载，但无法读取实际保存路径，请检查 Chrome 下载列表。' };
+    }
 }
 
 // 会被下载的 MediaReference[] 字段：`media` 是每条回答自己的正文图片/视频；
@@ -210,7 +221,7 @@ export async function downloadRecordMedia(
         const filename = `${mediaDir}/${prefix}-${task.ref.type}-${serial}.${ext}`;
 
         const outcome = await downloadOne(task.ref.url, filename);
-        outcomeByUrl.set(task.ref.url, { filename, ok: outcome.ok, error: outcome.error });
+        outcomeByUrl.set(task.ref.url, { filename: outcome.filename ?? filename, ok: outcome.ok, error: outcome.error });
     });
 
     for (const task of tasks) {

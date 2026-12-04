@@ -27,34 +27,25 @@ const modernCommentsFixturePath = resolve(
   'tests/fixtures/zhihu-answer-modern-comments.html',
 );
 const articleFixturePath = resolve(process.cwd(), 'tests/fixtures/zhihu-article.html');
+const articleWithCommentsFixturePath = resolve(
+  process.cwd(),
+  'tests/fixtures/zhihu-article-with-comments.html',
+);
 const articleEmptyFixturePath = resolve(
   process.cwd(),
   'tests/fixtures/zhihu-article-empty.html',
 );
 
 describe('site adapter', () => {
-  test('extracts and de-duplicates answers from a rendered question page', () => {
+  test.each([
+    'https://www.zhihu.com/question/123456789',
+    'https://www.zhihu.com/question/123456789/?utm_source=example',
+  ])('refuses a question feed even when answer cards are rendered: %s', (url) => {
     document.documentElement.innerHTML = readFileSync(questionFixturePath, 'utf8');
 
-    const result = extractCurrentPage(
-      document,
-      'https://www.zhihu.com/question/123456789',
+    expect(() => extractCurrentPage(document, url)).toThrow(
+      '请打开具体回答详情页（/question/问题ID/answer/回答ID）后重试',
     );
-
-    expect(result.pageType).toBe('question');
-    expect(result.records).toHaveLength(2);
-    expect(result.records[0]).toMatchObject({
-      questionId: '123456789',
-      questionTitle: '如何理解一个示例问题？',
-      questionDescription: '民政部网站的数据\n对比：\n2024年610.6万对\n2023年768.21万对',
-      questionMedia: [{ type: 'image', url: 'https://pic1.zhimg.com/original.jpg' }],
-      answerId: '987654321',
-      answerUrl: 'https://www.zhihu.com/question/123456789/answer/987654321',
-      authorName: '示例作者',
-      answerText: '第一段回答，包含中文、逗号和换行。 第二段回答。',
-      voteupCount: 100,
-      commentCount: 5,
-    });
   });
 
   test('extracts a rendered answer detail page', () => {
@@ -236,12 +227,12 @@ describe('site adapter', () => {
     ]);
   });
 
-  test('reports an unloaded or empty question page', () => {
+  test('refuses an empty question feed with the same specific prompt', () => {
     document.documentElement.innerHTML = readFileSync(emptyQuestionFixturePath, 'utf8');
 
     expect(() =>
       extractCurrentPage(document, 'https://www.zhihu.com/question/123456789'),
-    ).toThrow('回答尚未加载完成');
+    ).toThrow('请打开具体回答详情页');
   });
 
   test('extracts a rendered Zhihu column article page', () => {
@@ -261,11 +252,45 @@ describe('site adapter', () => {
       authorName: '示例作者',
       articleText: '正文第一段，包含中文、逗号和换行。\n正文第二段。',
       media: [{ type: 'image', url: 'https://pic1.zhimg.com/original.jpg' }],
+      commentCount: null,
+      comments: [],
     });
     // 正文应该来自 `.Post-RichTextContainer .RichText`，而不是页面里另一个
     // 用于评论输入框的裸 `.RichText`，也不应该混入相关推荐的文章标题。
     expect(result.records[0]?.articleText).not.toContain('评论输入框');
     expect(result.records[0]?.articleText).not.toContain('相关推荐');
+  });
+
+  test('extracts only loaded first-level article comments and de-duplicates their IDs', () => {
+    document.documentElement.innerHTML = readFileSync(articleWithCommentsFixturePath, 'utf8');
+
+    const result = extractCurrentPage(
+      document,
+      'https://zhuanlan.zhihu.com/p/2039994683984766464',
+    );
+
+    expect(result.records).toHaveLength(1);
+    expect(result.records[0]).toMatchObject({
+      articleText: '正文第一段。\n正文第二段。',
+      commentCount: 4,
+      comments: [
+        { author: '文章评论作者一', text: '第一条评论，包含中文、逗号和换行。', likeCount: 12 },
+        { author: '', text: '第二条评论，缺少作者和点赞数。', likeCount: null },
+      ],
+    });
+    expect(result.records[0]?.articleText).not.toContain('评论输入框');
+  });
+
+  test('rejects multiple loaded article comment containers instead of mixing them', () => {
+    document.documentElement.innerHTML = readFileSync(articleWithCommentsFixturePath, 'utf8');
+    const main = document.querySelector('main');
+    const commentsContainer = main?.querySelector('.Comments-container');
+    if (!main || !commentsContainer) throw new Error('测试夹具缺少文章评论区。');
+    main.append(commentsContainer.cloneNode(true));
+
+    expect(() =>
+      extractCurrentPage(document, 'https://zhuanlan.zhihu.com/p/2039994683984766464'),
+    ).toThrow('找到多个已加载的文章评论区');
   });
 
   test('reports an unloaded Zhihu article page', () => {
@@ -281,7 +306,7 @@ describe('site adapter', () => {
 
     expect(() =>
       extractCurrentPage(document, 'https://www.zhihu.com/hot'),
-    ).toThrow('当前仅支持知乎问题页、回答详情页和专栏文章页');
+    ).toThrow('当前仅支持知乎回答详情页和专栏文章页');
   });
 
   test('refuses non-article pages on the zhuanlan.zhihu.com host', () => {
@@ -289,6 +314,6 @@ describe('site adapter', () => {
 
     expect(() =>
       extractCurrentPage(document, 'https://zhuanlan.zhihu.com/write'),
-    ).toThrow('当前仅支持知乎问题页、回答详情页和专栏文章页');
+    ).toThrow('当前仅支持知乎回答详情页和专栏文章页');
   });
 });

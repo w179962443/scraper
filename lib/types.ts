@@ -46,10 +46,15 @@ export type CreateBlobUrlMessage = {
   mimeType: string;
 };
 
+export type PageReadyMessage = { type: 'CHECK_PAGE_READY' };
+export type PageReadyResponse = { version: string; url: string; ready: boolean };
+export type BatchControlMessage = { type: 'GET_WINDOW_BATCH' | 'STOP_WINDOW_BATCH'; jobId: string };
 export type ExtensionMessage =
   | ExtractCurrentPageMessage
   | ShowNoticeMessage
-  | CreateBlobUrlMessage;
+  | CreateBlobUrlMessage
+  | PageReadyMessage
+  | BatchControlMessage;
 
 export type ExtractionResponse =
   | { ok: true; dataset: ExtractedDataset }

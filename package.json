@@ -1,6 +1,6 @@
 {
   "name": "domain-page-scraper",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "一个域名一个插件：通过右键菜单提取当前已渲染网页并下载到本地",
